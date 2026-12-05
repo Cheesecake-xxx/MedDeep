@@ -1,0 +1,55 @@
+{
+  "cpu_full": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5
+  },
+  "gpu_related": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gpu_bilingual_final": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "checks": [
+      "English homepage and navigation",
+      "English page: Home",
+      "Real search results and query survive both language switches",
+      "English page: Multimodal Search",
+      "Real NIH original, unsupervised and supervised responses render",
+      "English page: Medical Concept Grounding",
+      "Real token-patch matrix and image responses render",
+      "English page: Fine-grained Interaction",
+      "English page: Retrieval Comparison",
+      "English page: Model Center",
+      "English page: System Information",
+      "Chinese navigation restored"
+    ],
+    "passed": 12,
+    "untranslated_main_text": {
+      "Home": [],
+      "Multimodal Search": [],
+      "Medical Concept Grounding": [],
+      "Fine-grained Interaction": [],
+      "Retrieval Comparison": [],
+      "Model Center": [],
+      "System Information": []
+    },
+    "screenshots": 7
+  },
+  "protected_files": 109,
+  "all_protected_unchanged": true,
+  "ui_only": true,
+  "new_dependencies": false,
+  "training_added": false,
+  "raw_route_values_changed": false,
+  "model_query_language": "English",
+  "known_first_run_failure": "Missing-resource test reused cached real Workspace; resource cache is now cleared in that test. Initial failure XML is retained locally."
+}

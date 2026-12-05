@@ -28,6 +28,9 @@ def test_homepage_and_missing_resources_do_not_fake_results(monkeypatch):
     from meddeep.workspace import Workspace
     from streamlit.testing.v1 import AppTest
     def unavailable(*args,**kwargs): raise FileNotFoundError('Test-only missing local resource')
+    # 完整套件可能已缓存真实Workspace；缺资源测试必须隔离资源缓存。
+    import streamlit as st
+    st.cache_resource.clear()
     monkeypatch.setattr(Workspace,'__init__',unavailable)
     app=AppTest.from_file(str(ROOT/'workbench.py'),default_timeout=30).run()
     assert not app.exception and app.radio(key='nav').value=='首页'

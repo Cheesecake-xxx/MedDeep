@@ -2,7 +2,7 @@
 import json
 import csv
 from pathlib import Path
-import streamlit as st
+from meddeep.i18n import ui as st
 from meddeep.config import ROOT,configure_runtime
 configure_runtime()
 import numpy as np
@@ -15,10 +15,12 @@ from meddeep.visualization.responses import overlay,resize_crop_geometry
 from meddeep.product import NAME,ENGLISH_NAME,apply_style,home,go
 from meddeep.ui_theme import sidebar_brand,sidebar_status,model_card,card
 
-st.set_page_config(page_title='MedDeep · 多模态检索工作台',page_icon='🔬',layout='wide')
+st.set_page_config(page_title='MedDeep · Medical AI Studio',page_icon='🔬',layout='wide')
+st.sidebar.selectbox("Language / 语言", ["zh", "en"], format_func=lambda code: {"zh":"中文", "en":"English"}[code], key="language")
+st.sidebar.caption("界面语言不改变模型查询，医学文本请使用英文。")
 apply_style()
 
-@st.cache_resource(show_spinner='载入本地真实检索库…')
+@st.cache_resource(show_spinner=False)
 def workspace(device): return Workspace(device)
 
 @st.cache_data

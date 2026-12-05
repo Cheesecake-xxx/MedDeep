@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pandas as pd
 from PIL import Image,ImageDraw
-import streamlit as st
+from meddeep.i18n import ui as st
 from meddeep.config import ROOT
 from meddeep.grounding_service import GroundingService
 from meddeep.visualization.responses import overlay
@@ -11,7 +11,7 @@ from meddeep.storage import file_sha256
 from meddeep.ui_theme import feature_heading
 
 
-@st.cache_resource(show_spinner='载入独立区域模型…')
+@st.cache_resource(show_spinner=False)
 def grounding(device,checkpoint_sha,_workspace):
     service=GroundingService(device,_workspace.base.encoder)
     if service.sha!=checkpoint_sha: raise ValueError('checkpoint载入期间发生变化')

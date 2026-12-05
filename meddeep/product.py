@@ -1,5 +1,5 @@
 """最终产品的导航、演示与视觉样式；不参与模型计算。"""
-import streamlit as st
+from meddeep.i18n import ui as st
 from meddeep.ui_theme import inject_theme,feature_heading,card
 
 NAME='基于视觉语言模型与细粒度跨模态对齐的医学多模态智能系统'

@@ -4,6 +4,10 @@
 
 界面现已升级为 **Soft Pink AI Studio**：樱花粉、奶油白与莓果玫瑰色。七个页面与CPU/GPU功能保持，模型/算法/数据/实验结果未修改，未新增依赖。统一主题与七页真实截图见 [Phase5视觉改造与回归报告](docs/phase5_ui.md)。
 
+支持**中文 / English**界面：在侧栏顶部切换语言，七页导航、控件、提示和模型说明同步切换。语言选择仅影响显示，医学查询仍使用英文；原始图注、Token、模型结果和CPU/GPU推理保持不变。见[中英界面说明](docs/ui_languages.md)。
+
+**Bilingual UI:** choose 中文 or English at the top of the sidebar. All seven pages switch language; medical model queries remain in English.
+
 一个可在本地 CPU / RTX 5060 上运行的医学多模态 AI 软件：文字与影像检索、Token-Patch 交互分析、八类医学概念区域响应。所有展示来自真实数据和模型，无需上传文件。本项目用于教学研究，不用于临床诊断。
 
 核心开发已完成。Phase 4 只做产品与工程收尾，没有新增模型、训练或调参。原始 Frozen BiomedCLIP 是默认检索模型；负结果与失败案例完整保留。
@@ -133,4 +137,4 @@ $env:MEDDEEP_INTEGRATION='1'
 
 ## GitHub发布范围
 
-本仓库发布包含Phase5粉色UI的最新源码、文档和许可允许的截图。历史文档中的“未推送”描述记录对应阶段当时状态。数据、权重、特征缓存和环境不随源码上传，恢复方法见[安装说明](docs/setup.md)。
+本仓库发布包含Phase5粉色UI及中英界面切换的最新源码、文档和许可允许的截图。历史文档中的“未推送”描述记录对应阶段当时状态。数据、权重、特征缓存和环境不随源码上传，恢复方法见[安装说明](docs/setup.md)。

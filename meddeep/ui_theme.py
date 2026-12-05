@@ -3,7 +3,7 @@ import json
 from html import escape
 from urllib.parse import quote
 from meddeep.config import ROOT
-import streamlit as st
+from meddeep.i18n import ui as st, translate
 
 # 自绘圆角线性图标，统一Lucide风格；无CDN、字体下载或新增依赖。
 ICONS={
@@ -112,7 +112,7 @@ def css() -> str:
     for i,name in enumerate(['home','search','focus','grid','compare','model','info']):
         svg=icon(name).replace('currentColor','black'); mask='url("data:image/svg+xml,'+quote(svg,safe='')+'")'
         rules+=f'''[data-testid="stSidebar"] label:has(input[value="{i}"]) p::before {{content:"";width:19px;height:19px;display:inline-block;flex-shrink:0;background:currentColor;mask:{mask} center/contain no-repeat;-webkit-mask:{mask} center/contain no-repeat;}}'''
-    return ':root{'+variables+'}'+rules
+    return ':root{'+variables+'}'+rules.replace('专业探索',translate('专业探索'))
 
 
 def inject_theme():
