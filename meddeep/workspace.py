@@ -1,0 +1,95 @@
+"""统一产品层：复用全局模型，不改变旧检索服务及索引。"""
+from collections import OrderedDict
+import numpy as np
+import torch
+from meddeep.config import ROOT,load_config
+from meddeep.features import extract_features
+from meddeep.models.biomedclip import model_signature
+from meddeep.models.local_features import LocalFeatureStore
+from meddeep.retrieval.service import RetrievalService
+from meddeep.retrieval.late_interaction import interaction
+
+
+class Workspace:
+    def __init__(self,device: str='cpu'):
+        self.cfg=load_config(); self.cfg['model']['device']=device
+        signature=model_signature(self.cfg,verify=False)
+        with np.load(self.cfg['paths']['features']/'train/features.npz',allow_pickle=False) as bundle:
+            same=str(bundle['model_signature'])==signature
+        if not same:
+            self.cfg['paths']['features']=ROOT/'indexes/workbench'/signature[:16]
+            if not (self.cfg['paths']['features']/'train/features.npz').exists(): extract_features(self.cfg)
+        self.base=RetrievalService(self.cfg)
+        self.local=LocalFeatureStore(self.cfg)
+        self.models={'frozen':self.base}; self.memory={}; self.queries=OrderedDict()
+
+    def model(self,name: str) -> RetrievalService:
+        if name not in self.models:
+            path=ROOT/'checkpoints/phase2'/name/'best.pt'
+            self.models[name]=RetrievalService(self.cfg,path)
+        result=self.models[name]
+        if self.base.encoder is not None: result.encoder=self.base.encoder
+        return result
+
+    def search(self,name: str,mode: str,text: str='',image_id: str|None=None,k: int=5,text_weight: float=.5) -> dict:
+        service=self.model(name)
+        result=service.search(mode,text,image_id,k,text_weight)
+        # 首次请求也可能选择训练头；仍只保留一套冻结大编码器。
+        if self.base.encoder is None and service.encoder is not None:
+            self.base.encoder=service.encoder
+        return result
+
+    def features(self,rows: list[dict]) -> list[dict]:
+        missing=[r for r in rows if r['id'] not in self.memory]
+        if self.base.encoder is not None: self.local.encoder=self.base.encoder
+        if missing:
+            self.memory.update({r['id']:f for r,f in zip(missing,self.local.get_many(missing))})
+        if self.base.encoder is None and self.local.encoder is not None: self.base.encoder=self.local.encoder
+        return [self.memory[r['id']] for r in rows]
+
+    def query(self,text: str) -> dict:
+        if text not in self.queries:
+            if self.base.encoder is not None: self.local.encoder=self.base.encoder
+            self.queries[text]=self.local.encode_query(text)
+            if self.base.encoder is None: self.base.encoder=self.local.encoder
+            if len(self.queries)>64: self.queries.popitem(last=False)
+        return self.queries[text]
+
+    def compare(self,mode: str,text: str,image_id: str,k: int=5,candidates: int=10,alpha: float=.75) -> dict:
+        if not 0<=alpha<=1 or k<1 or candidates<1: raise ValueError('无效的融合权重或候选数')
+        if mode not in {'text_to_image','image_to_text'}:
+            raise ValueError('Local MaxSim 只定义了双向图文匹配；以图搜图请用 Global')
+        global_result=self.base.search(mode,text,image_id,len(self.base.records))
+        rows=[self.base.records[self.base.id_to_position[r['id']]] for r in global_result['results']]
+        features=self.features(rows); device=self.base.encoder.device if self.base.encoder else torch.device(self.cfg['model']['device'])
+        if mode=='text_to_image':
+            q=torch.tensor(self.query(text)['text'][None],device=device)
+            patches=torch.tensor(np.stack([f['patch'] for f in features]),device=device)
+            with torch.inference_mode(): local=interaction(q,patches,torch.ones(q.shape[:2],dtype=torch.bool,device=device))['text_to_image'].cpu().numpy()
+        else:
+            row=self.base.records[self.base.id_to_position[image_id]]
+            patch=torch.tensor(self.features([row])[0]['patch'][None],device=device)
+            longest=max(len(f['text']) for f in features)
+            q=torch.zeros(len(features),longest,512,device=device); mask=torch.zeros(len(features),longest,dtype=torch.bool,device=device)
+            for i,f in enumerate(features): q[i,:len(f['text'])]=torch.tensor(f['text'],device=device); mask[i,:len(f['text'])]=True
+            with torch.inference_mode(): local=interaction(q,patch,mask)['image_to_text'].cpu().numpy()
+        result=[{**r,'global_rank':r['rank'],'global_score':r['score'],'local_score':float(s)} for r,s in zip(global_result['results'],local)]
+        local_order=np.argsort(-local,kind='stable')
+        candidate=result[:min(candidates,len(result))]
+        fusion=np.array([alpha*r['global_score']+(1-alpha)*r['local_score'] for r in candidate])
+        order=np.argsort(-fusion,kind='stable')
+        def ranked(items): return [{**r,'rank':i+1,'rank_change':r['global_rank']-i-1} for i,r in enumerate(items[:k])]
+        return {'Global Retrieval':ranked(result),'Local MaxSim':ranked([result[i] for i in local_order]),
+                'Global + Local':ranked([{**candidate[i],'fusion_score':float(fusion[i])} for i in order])}
+
+    def inspect(self,image_id: str,text: str) -> dict:
+        row=self.base.records[self.base.id_to_position[image_id]]
+        feature=self.features([row])[0]; query=self.query(text)
+        with torch.inference_mode():
+            q=torch.tensor(query['text'][None]); patch=torch.tensor(feature['patch'][None])
+            result=interaction(q,patch,torch.ones(q.shape[:2],dtype=torch.bool))
+        global_query=self.base._text_query(text)
+        return {'row':row,'query':query,'matrix':result['matrix'][0].numpy(),
+                'token_best_patch':result['token_best_patch'][0].numpy(),'patch_best_token':result['patch_best_token'][0].numpy(),
+                'global_score':float(global_query@self.base.image_features[self.base.id_to_position[image_id]]),
+                'local_score':result['text_to_image'].item(),'reverse_local_score':result['image_to_text'].item()}

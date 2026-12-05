@@ -1,0 +1,37 @@
+{
+  "phase": "5 UI only",
+  "theme": "Soft Pink AI Studio",
+  "tests": {
+    "unit": {
+      "passed": 44,
+      "failure": 0,
+      "error": 0,
+      "skipped": 2
+    },
+    "integration": {
+      "passed": 11,
+      "failure": 0,
+      "error": 0,
+      "skipped": 2
+    },
+    "gpu": {
+      "passed": 19,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "theme": {
+      "passed": 2,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    }
+  },
+  "protected_original_files": 159,
+  "all_protected_hashes_unchanged": true,
+  "algorithms_modified": false,
+  "training_experiments_added": false,
+  "dependencies_changed": false,
+  "route_values_changed": false,
+  "scientific_colormaps_changed": false
+}

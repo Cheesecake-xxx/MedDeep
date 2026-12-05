@@ -1,0 +1,43 @@
+seed: 42
+dataset:
+  repo: eltorio/ROCOv2-radiology
+  revision: 80ffeef4eb8d34d27cb5c2815305f1d8aee8a83c
+  split: train
+  count: 5000
+  method: selective_original
+  source_commit: 2142dd43fd7f64b9f36477e3777e2853c73d4526
+  sizes: {train: 5000, validation: 1000, test: 9927}
+  workers: 8
+model:
+  repo: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+  revision: 9f341de24bfb00180f1b847274256e9b65a3a32e
+  tokenizer_repo: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
+  tokenizer_revision: d673b8835373c6fa116d6d8006b33d48734e305d
+  device: auto
+  batch_size: 32
+  cpu_threads: 4
+retrieval: {backend: numpy, top_k: 5}
+paths:
+  data: data/phase2
+  model: checkpoints/biomedclip
+  features: indexes/phase2/frozen
+  outputs: outputs/phase2
+training:
+  batch_size: 64
+  hidden_dim: 256
+  dropout: 0.1
+  text_hidden_dim: 256
+  image_hidden_dim: 256
+  text_dropout: 0.1
+  image_dropout: 0.1
+  lr: 0.0001
+  weight_decay: 0.01
+  max_epochs: 30
+  patience: 5
+  temperature: 0.05
+  learn_temperature: true
+  hard_k: 4
+  hard_weight: 0.2
+  near_caption_threshold: 0.90
+  semantic_positive_threshold: 0.90
+  device: auto

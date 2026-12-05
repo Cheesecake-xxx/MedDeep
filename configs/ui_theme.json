@@ -1,0 +1,29 @@
+{
+  "name": "Soft Pink AI Studio",
+  "colors": {
+    "background": "#FFF7FA",
+    "card": "#FFFFFF",
+    "sidebar": "#FCEEF4",
+    "soft": "#FFF0F5",
+    "primary": "#C85D8B",
+    "action": "#A94370",
+    "action_hover": "#91345E",
+    "accent": "#F5D5E2",
+    "text": "#49313F",
+    "secondary": "#786171",
+    "border": "#F0DCE5",
+    "success_background": "#EEF5EE",
+    "success_text": "#345D45",
+    "warning_background": "#FFF2E4",
+    "warning_text": "#795131",
+    "error_background": "#FAEEEE",
+    "error_text": "#8D414B",
+    "info_background": "#F0EFF8",
+    "info_text": "#57517D"
+  },
+  "font_family": "'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif",
+  "radius": "14px",
+  "shadow": "0 5px 22px rgba(73,49,63,0.035)",
+  "content_width": "1320px",
+  "navigation": ["首页", "统一检索", "医学概念定位", "细粒度交互", "检索对比", "模型中心", "数据准备"]
+}

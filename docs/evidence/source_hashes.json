@@ -1,0 +1,9 @@
+{
+  "outputs/phase2/frozen_test.json": "b33110d38c1704e2b954c99ce94f3ef6ec5b06c31a0304fa28dc86adcb48e2fc",
+  "outputs/phase2/infonce_test.json": "8a08077721778595d3a2910109d8ff82e0a1283df0e818bb88e4572012f69eed",
+  "outputs/phase2/hard_test.json": "4d08e4530e4969f85c84cca2d0e7786617ee06731e6070fe43c96aa426c54980",
+  "outputs/phase3a/validation_results.json": "aabb84a8753da9c6c0f80ca04eb8f2a017c1820218026fc9785b8ed0b0557639",
+  "outputs/phase3b/evaluation.json": "db196be06d77d38036ccd97d90848671a162876158fd10b5343d876799327317",
+  "data/phase3b/metadata/official_BBox_List_2017.csv": "0bbfea9d4c4e9771481b3023b1bc9f0df9dea924453b12986beb29b0c4d0c95b",
+  "data/phase3b/metadata/official_FAQ_CHESTXRAY.pdf": "674665256e6a14c8ebaa93648f438c2b4ca21205167839559bab3ecc89b6b83a"
+}

@@ -1,0 +1,9 @@
+{
+  "split": "validation",
+  "candidate_counts": [10, 50, 100],
+  "alphas": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "seed": 42,
+  "bootstrap_repeats": 2000,
+  "gate": "both directions mean R@1 and MRR paired-bootstrap lower bounds > 0; otherwise keep Test sealed",
+  "local_training": false
+}

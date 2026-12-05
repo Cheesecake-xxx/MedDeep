@@ -1,0 +1,41 @@
+{
+  "files": {
+    "checkpoints/phase2/hard/best.pt": {
+      "sha256": "9e451ffb476629416ac615355ab48e75c1e0dd70f5d1fc4cf9df39cef785f253",
+      "bytes": 6339054
+    },
+    "checkpoints/phase2/hard/last.pt": {
+      "sha256": "c47e2081f02fad81bdbe3a4b1373ea4dde2a5344ca913c32fa83f5f963d72e31",
+      "bytes": 6342062
+    },
+    "checkpoints/phase2/infonce/best.pt": {
+      "sha256": "4e1936628c2014cb6582ec70f94ac46cc064391b223f2fd9c0c59193e233f162",
+      "bytes": 6339054
+    },
+    "checkpoints/phase2/infonce/last.pt": {
+      "sha256": "416037e18cf50c39d577683a8a697b83efbc718882e71028328b88cf6d45a6a7",
+      "bytes": 6342062
+    },
+    "checkpoints/phase3b/alignment/best.pt": {
+      "sha256": "9c020ab5b28256c485f6d692589febcd17dd04df9640a2309a49df3d3bd37f5d",
+      "bytes": 5578762
+    },
+    "checkpoints/phase3b/alignment/last.pt": {
+      "sha256": "4ede42d4efe969a944e18595c6d297a6dd78054341fabb0c3e27a658017c4804",
+      "bytes": 5579530
+    },
+    "checkpoints/phase3b/smoke/best.pt": {
+      "sha256": "91b399e46a2e24bf278193dadb3dd5dd9ee914b50e5d04b6befd0e9bf0b7a31a",
+      "bytes": 5578634
+    },
+    "checkpoints/phase3b/smoke/last.pt": {
+      "sha256": "91b399e46a2e24bf278193dadb3dd5dd9ee914b50e5d04b6befd0e9bf0b7a31a",
+      "bytes": 5578634
+    }
+  },
+  "base_model": {
+    "repo": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "revision": "9f341de24bfb00180f1b847274256e9b65a3a32e"
+  },
+  "binary_weights_in_public_repo": false
+}

@@ -1,0 +1,22 @@
+# CPU installation: see README. GPU users should select official compatible wheels.
+torch==2.8.0
+torchvision==0.23.0
+open_clip_torch==2.32.0
+timm==1.0.15
+transformers==4.48.3
+huggingface_hub==0.30.2
+datasets==3.5.1
+pyarrow==20.0.0
+numpy==2.2.6
+Pillow==11.2.1
+streamlit==1.45.1
+requests==2.32.4
+PyYAML==6.0.2
+pytest==8.3.5
+psutil==7.0.0
+threadpoolctl==3.6.0
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.3
+pandas==2.3.3
+pycocotools==2.0.11

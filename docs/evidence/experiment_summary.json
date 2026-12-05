@@ -1,0 +1,235 @@
+{
+  "phase2_test": [
+    {
+      "model": "frozen",
+      "direction": "text_to_image",
+      "candidates": 9927,
+      "recall@1": 0.3018031630905611,
+      "recall@5": 0.573788657197542,
+      "recall@10": 0.6884255061952251,
+      "mrr": 0.42868519069549244
+    },
+    {
+      "model": "frozen",
+      "direction": "image_to_text",
+      "candidates": 9927,
+      "recall@1": 0.29021859574896747,
+      "recall@5": 0.5677445351062758,
+      "recall@10": 0.6859071219905308,
+      "mrr": 0.41956485319124404
+    },
+    {
+      "model": "infonce",
+      "direction": "text_to_image",
+      "candidates": 9927,
+      "recall@1": 0.2897149189080286,
+      "recall@5": 0.5611967361740707,
+      "recall@10": 0.6735166717034351,
+      "mrr": 0.41642576543861004
+    },
+    {
+      "model": "infonce",
+      "direction": "image_to_text",
+      "candidates": 9927,
+      "recall@1": 0.2747053490480508,
+      "recall@5": 0.5435680467412108,
+      "recall@10": 0.662133575098217,
+      "mrr": 0.40136201266261073
+    },
+    {
+      "model": "hard",
+      "direction": "text_to_image",
+      "candidates": 9927,
+      "recall@1": 0.2921325677445351,
+      "recall@5": 0.561096000805883,
+      "recall@10": 0.6743225546489372,
+      "mrr": 0.4186203552153836
+    },
+    {
+      "model": "hard",
+      "direction": "image_to_text",
+      "candidates": 9927,
+      "recall@1": 0.2793391759846882,
+      "recall@5": 0.5490077566233504,
+      "recall@10": 0.6675732849803566,
+      "mrr": 0.4064805150153322
+    }
+  ],
+  "phase3a_validation": {
+    "text_to_image": {
+      "global": {
+        "recall@1": 0.607,
+        "recall@5": 0.88,
+        "recall@10": 0.932,
+        "mrr": 0.7227839287714151
+      },
+      "local_full": {
+        "recall@1": 0.413,
+        "recall@5": 0.76,
+        "recall@10": 0.864,
+        "mrr": 0.5675674784262184
+      },
+      "k10_a0.75": {
+        "recall@1": 0.6,
+        "recall@5": 0.879,
+        "recall@10": 0.932,
+        "mrr": 0.7184998017872879
+      }
+    },
+    "image_to_text": {
+      "global": {
+        "recall@1": 0.572,
+        "recall@5": 0.879,
+        "recall@10": 0.934,
+        "mrr": 0.7042756610091833
+      },
+      "local_full": {
+        "recall@1": 0.343,
+        "recall@5": 0.672,
+        "recall@10": 0.798,
+        "mrr": 0.4950079839443092
+      },
+      "k10_a0.75": {
+        "recall@1": 0.582,
+        "recall@5": 0.862,
+        "recall@10": 0.934,
+        "mrr": 0.7040792324377546
+      }
+    }
+  },
+  "phase3a_test_evaluated": false,
+  "phase3b_test": {
+    "phase3a_pretrained": {
+      "count": 155,
+      "pointing": 0.025806451612903226,
+      "mass_in_box_union": 0.04588144171393651,
+      "box_area_fraction": 0.07662062211931052,
+      "top20_region_coverage": 0.10868269368825902,
+      "mass_gain_over_uniform": -0.03073918040537401
+    },
+    "phase3b_supervised": {
+      "count": 155,
+      "pointing": 0.5419354838709678,
+      "mass_in_box_union": 0.3366901225155039,
+      "box_area_fraction": 0.07662062211931052,
+      "top20_region_coverage": 0.8272169534237154,
+      "mass_gain_over_uniform": 0.26006950039619336
+    }
+  },
+  "phase3b_per_concept": {
+    "Atelectasis": {
+      "count": 33,
+      "pointing": 0.2727272727272727,
+      "mass_in_box_union": 0.22310845408532204,
+      "box_area_fraction": 0.036457605264855156,
+      "top20_region_coverage": 0.885504893281243,
+      "mass_gain_over_uniform": 0.1866508488204669
+    },
+    "Cardiomegaly": {
+      "count": 22,
+      "pointing": 1.0,
+      "mass_in_box_union": 0.8196797506375746,
+      "box_area_fraction": 0.18793232772837987,
+      "top20_region_coverage": 0.8437143835154447,
+      "mass_gain_over_uniform": 0.6317474229091947
+    },
+    "Effusion": {
+      "count": 23,
+      "pointing": 0.6086956521739131,
+      "mass_in_box_union": 0.3347963724771272,
+      "box_area_fraction": 0.07637364467929887,
+      "top20_region_coverage": 0.7695424453071926,
+      "mass_gain_over_uniform": 0.2584227277978283
+    },
+    "Infiltration": {
+      "count": 19,
+      "pointing": 0.6842105263157895,
+      "mass_in_box_union": 0.3489394521242694,
+      "box_area_fraction": 0.08097407819801256,
+      "top20_region_coverage": 0.8591480255126953,
+      "mass_gain_over_uniform": 0.26796537392625686
+    },
+    "Mass": {
+      "count": 13,
+      "pointing": 0.38461538461538464,
+      "mass_in_box_union": 0.11655456365014498,
+      "box_area_fraction": 0.019896494242577598,
+      "top20_region_coverage": 0.8789160251617432,
+      "mass_gain_over_uniform": 0.09665806940756738
+    },
+    "Nodule": {
+      "count": 12,
+      "pointing": 0.25,
+      "mass_in_box_union": 0.047656620445195585,
+      "box_area_fraction": 0.0056465384986950085,
+      "top20_region_coverage": 0.7857942109306654,
+      "mass_gain_over_uniform": 0.04201008194650058
+    },
+    "Pneumonia": {
+      "count": 18,
+      "pointing": 0.7222222222222222,
+      "mass_in_box_union": 0.4276655688881874,
+      "box_area_fraction": 0.12014993497480948,
+      "top20_region_coverage": 0.8389700833294127,
+      "mass_gain_over_uniform": 0.30751563391337794
+    },
+    "Pneumothorax": {
+      "count": 15,
+      "pointing": 0.3333333333333333,
+      "mass_in_box_union": 0.17841335472961267,
+      "box_area_fraction": 0.05029141431053479,
+      "top20_region_coverage": 0.6970040520032247,
+      "mass_gain_over_uniform": 0.12812194041907787
+    }
+  },
+  "phase3b_center_pointing": 0.2,
+  "phase3b_splits": {
+    "train": {
+      "patients": 508,
+      "images": 609,
+      "samples": 680,
+      "concept_counts": {
+        "Infiltration": 85,
+        "Atelectasis": 120,
+        "Pneumonia": 84,
+        "Cardiomegaly": 102,
+        "Effusion": 107,
+        "Pneumothorax": 68,
+        "Mass": 59,
+        "Nodule": 55
+      }
+    },
+    "validation": {
+      "patients": 109,
+      "images": 130,
+      "samples": 149,
+      "concept_counts": {
+        "Atelectasis": 27,
+        "Pneumonia": 18,
+        "Nodule": 12,
+        "Mass": 13,
+        "Pneumothorax": 15,
+        "Cardiomegaly": 22,
+        "Effusion": 23,
+        "Infiltration": 19
+      }
+    },
+    "test": {
+      "patients": 109,
+      "images": 141,
+      "samples": 155,
+      "concept_counts": {
+        "Atelectasis": 33,
+        "Cardiomegaly": 22,
+        "Mass": 13,
+        "Effusion": 23,
+        "Nodule": 12,
+        "Pneumothorax": 15,
+        "Infiltration": 19,
+        "Pneumonia": 18
+      }
+    }
+  },
+  "phase3b_checkpoint_sha256": "9c020ab5b28256c485f6d692589febcd17dd04df9640a2309a49df3d3bd37f5d",
+  "note": "Copied from actual historical reports; no new experiment or evaluation in Phase4."
+}

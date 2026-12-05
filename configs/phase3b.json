@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "dataset": "timm/nih-chest-xray-14",
+  "revision": "c1bf579641b3256b4d49924436984b82bee5834d",
+  "protocol": "custom patient-level NIH bbox localization; all source images were NIH official classification test",
+  "split_fractions": [0.70, 0.15, 0.15],
+  "input_dim": 768,
+  "hidden_dim": 256,
+  "output_dim": 128,
+  "dropout": 0.1,
+  "temperature": 0.07,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "max_epochs": 40,
+  "patience": 8,
+  "minimum_delta": 0.0001,
+  "selection": "minimum validation spatial cross entropy",
+  "top_fraction": 0.2,
+  "prompts": {
+    "Atelectasis": "Pulmonary atelectasis",
+    "Cardiomegaly": "Cardiomegaly",
+    "Effusion": "Pleural effusion",
+    "Infiltration": "Pulmonary infiltration",
+    "Mass": "Pulmonary mass",
+    "Nodule": "Pulmonary nodule",
+    "Pneumonia": "Pneumonia",
+    "Pneumothorax": "Pneumothorax"
+  }
+}

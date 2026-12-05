@@ -1,0 +1,352 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.4063142948769033,
+    "train_infonce": 0.4063142948769033,
+    "train_hard_loss": 0.0,
+    "train_pairs_seen": 5000,
+    "validation_loss": 1.8968827724456787,
+    "validation": {
+      "text_to_image": {
+        "recall@1": 0.597,
+        "recall@5": 0.873,
+        "recall@10": 0.922,
+        "mrr": 0.7136950176520395,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08896229998208582,
+        "amortized_ms": 0.08896229998208582,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.16739999409765005,
+          "p95": 0.2768200123682618,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      },
+      "image_to_text": {
+        "recall@1": 0.552,
+        "recall@5": 0.858,
+        "recall@10": 0.922,
+        "mrr": 0.6861024218333786,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08030209998833016,
+        "amortized_ms": 0.08030209998833016,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.12139999307692051,
+          "p95": 0.1732700067805126,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      }
+    },
+    "lr": 0.0001,
+    "temperature": 0.04964130190252774,
+    "seconds": 1.4785032999934629,
+    "best": true
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.2809740842342377,
+    "train_infonce": 0.2809740842342377,
+    "train_hard_loss": 0.0,
+    "train_pairs_seen": 5000,
+    "validation_loss": 1.7293174266815186,
+    "validation": {
+      "text_to_image": {
+        "recall@1": 0.595,
+        "recall@5": 0.864,
+        "recall@10": 0.922,
+        "mrr": 0.7138708510403505,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.09663299995008856,
+        "amortized_ms": 0.09663299995008856,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.1970999874174595,
+          "p95": 0.30353999172803,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      },
+      "image_to_text": {
+        "recall@1": 0.561,
+        "recall@5": 0.858,
+        "recall@10": 0.926,
+        "mrr": 0.6938801885814597,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.09277310001198202,
+        "amortized_ms": 0.09277310001198202,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.17724998178891838,
+          "p95": 0.24126502685248846,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      }
+    },
+    "lr": 9.972609476841367e-05,
+    "temperature": 0.049385055794710205,
+    "seconds": 0.9569496000185609,
+    "best": true
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.24115755910873413,
+    "train_infonce": 0.24115755910873413,
+    "train_hard_loss": 0.0,
+    "train_pairs_seen": 5000,
+    "validation_loss": 1.6958446502685547,
+    "validation": {
+      "text_to_image": {
+        "recall@1": 0.58,
+        "recall@5": 0.869,
+        "recall@10": 0.925,
+        "mrr": 0.7032501914488917,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08233619999373332,
+        "amortized_ms": 0.08233619999373332,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.17544999718666077,
+          "p95": 0.24904500169213858,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      },
+      "image_to_text": {
+        "recall@1": 0.552,
+        "recall@5": 0.857,
+        "recall@10": 0.923,
+        "mrr": 0.6870753120511341,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.09022969997022301,
+        "amortized_ms": 0.09022969997022301,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.1340499729849398,
+          "p95": 0.24770999152678996,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      }
+    },
+    "lr": 9.890738003669029e-05,
+    "temperature": 0.04917402074116315,
+    "seconds": 0.8787285999860615,
+    "best": false
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.23665145866833628,
+    "train_infonce": 0.23665145866833628,
+    "train_hard_loss": 0.0,
+    "train_pairs_seen": 5000,
+    "validation_loss": 1.6864678859710693,
+    "validation": {
+      "text_to_image": {
+        "recall@1": 0.579,
+        "recall@5": 0.869,
+        "recall@10": 0.923,
+        "mrr": 0.7047824060750643,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08853349997662008,
+        "amortized_ms": 0.08853349997662008,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.1862499921116978,
+          "p95": 0.23661499726586044,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      },
+      "image_to_text": {
+        "recall@1": 0.558,
+        "recall@5": 0.857,
+        "recall@10": 0.921,
+        "mrr": 0.6905687345454219,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08067459997255355,
+        "amortized_ms": 0.08067459997255355,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.14004998956806958,
+          "p95": 0.2526100433897226,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      }
+    },
+    "lr": 9.755282581475769e-05,
+    "temperature": 0.04896760330831691,
+    "seconds": 0.7370459000230767,
+    "best": false
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.2173087988615036,
+    "train_infonce": 0.2173087988615036,
+    "train_hard_loss": 0.0,
+    "train_pairs_seen": 5000,
+    "validation_loss": 1.6690528392791748,
+    "validation": {
+      "text_to_image": {
+        "recall@1": 0.595,
+        "recall@5": 0.863,
+        "recall@10": 0.928,
+        "mrr": 0.7121618154357289,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08027219999348745,
+        "amortized_ms": 0.08027219999348745,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.18355000065639615,
+          "p95": 0.25643003173172474,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      },
+      "image_to_text": {
+        "recall@1": 0.554,
+        "recall@5": 0.863,
+        "recall@10": 0.926,
+        "mrr": 0.6900236350776281,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08582929999101907,
+        "amortized_ms": 0.08582929999101907,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.17630000365898013,
+          "p95": 0.3066300007048994,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      }
+    },
+    "lr": 9.567727288213003e-05,
+    "temperature": 0.04874202171621584,
+    "seconds": 0.9313709999551065,
+    "best": false
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.226312296930328,
+    "train_infonce": 0.226312296930328,
+    "train_hard_loss": 0.0,
+    "train_pairs_seen": 5000,
+    "validation_loss": 1.6588243246078491,
+    "validation": {
+      "text_to_image": {
+        "recall@1": 0.597,
+        "recall@5": 0.864,
+        "recall@10": 0.925,
+        "mrr": 0.7127057537533089,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08309810003265738,
+        "amortized_ms": 0.08309810003265738,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.1907499972730875,
+          "p95": 0.2979899989441037,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      },
+      "image_to_text": {
+        "recall@1": 0.552,
+        "recall@5": 0.863,
+        "recall@10": 0.922,
+        "mrr": 0.6896124201738194,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.09376010001869872,
+        "amortized_ms": 0.09376010001869872,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.1600499963387847,
+          "p95": 0.22038498427718872,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      }
+    },
+    "lr": 9.330127018922194e-05,
+    "temperature": 0.048526830360923666,
+    "seconds": 0.7306138999992982,
+    "best": false
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.21504666045308113,
+    "train_infonce": 0.21504666045308113,
+    "train_hard_loss": 0.0,
+    "train_pairs_seen": 5000,
+    "validation_loss": 1.6516773700714111,
+    "validation": {
+      "text_to_image": {
+        "recall@1": 0.586,
+        "recall@5": 0.865,
+        "recall@10": 0.92,
+        "mrr": 0.7069986482566663,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.07746119995135814,
+        "amortized_ms": 0.07746119995135814,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.11270001414231956,
+          "p95": 0.2086899854475632,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      },
+      "image_to_text": {
+        "recall@1": 0.567,
+        "recall@5": 0.861,
+        "recall@10": 0.922,
+        "mrr": 0.6962892464153627,
+        "median_rank": 1.0,
+        "queries": 1000,
+        "candidates": 1000,
+        "query_batch_size": 128,
+        "total_seconds": 0.08639780001249164,
+        "amortized_ms": 0.08639780001249164,
+        "single_query_latency_ms": {
+          "samples": 50,
+          "p50": 0.16404999769292772,
+          "p95": 0.3088499972363934,
+          "scope": "CPU precomputed-vector scoring and full sorting, excludes encoding/projection"
+        }
+      }
+    },
+    "lr": 9.045084971874738e-05,
+    "temperature": 0.048304499073274984,
+    "seconds": 0.889861400006339,
+    "best": false
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "project": "MedDeep: Medical Multimodal Intelligence System with Fine-grained Vision-Language Alignment",
+  "phase": "4 final delivery",
+  "new_training": false,
+  "new_model": false,
+  "historical_assets_hash_unchanged": true,
+  "preserved_asset_count": 20,
+  "tests": {
+    "unit": {
+      "passed": 42,
+      "failure": 0,
+      "error": 0,
+      "skipped": 2
+    },
+    "integration": {
+      "passed": 11,
+      "failure": 0,
+      "error": 0,
+      "skipped": 2
+    },
+    "gpu": {
+      "passed": 19,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    }
+  },
+  "browser_check_count": 14,
+  "browser_errors": [],
+  "default_backend": "NumPy exact",
+  "faiss_deployment_verified": false,
+  "default_model": "Frozen BiomedCLIP",
+  "core_development_status": "complete; maintenance only",
+  "external_github_push": false,
+  "exported_source_unit_tests": {
+    "passed": 40,
+    "failure": 0,
+    "error": 0,
+    "skipped": 4,
+    "scope": "exported source tree with no original dataset, model weights or audit tensors"
+  }
+}
