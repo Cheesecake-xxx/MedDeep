@@ -27,3 +27,4 @@ dist/
 release/
 .coverage
 htmlcov/
+.local/

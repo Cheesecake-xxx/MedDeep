@@ -46,7 +46,8 @@ def render(device,workspace):
     row=service.records[image_id]; marked=sorted({b['label'] for b in row['bboxes']})
     st.caption('该图已有框类别：'+', '.join(marked)+'；其他类别未标注不能解释为不存在。')
     concepts=marked+[c for c in service.config['prompts'] if c not in marked]
-    concept=st.selectbox('支持的医学概念',concepts,key='ground_concept')
+    from meddeep.translation import CONCEPTS
+    concept=st.selectbox('支持的医学概念',concepts,format_func=lambda c: c+' · '+CONCEPTS[c][0],key='ground_concept')
     per_concept=methods['phase3b_supervised']['per_concept'][concept]
     st.caption('固定英文类别提示：'+service.config['prompts'][concept]+'（不是医生原始报告）。')
     with st.spinner('读取冻结特征与真实模型响应…'): result=service.inspect(image_id,concept)
@@ -77,13 +78,13 @@ def render(device,workspace):
         for col,key,label in zip(columns,['baseline_matrix','trained_matrix'],['Phase3A','Phase3B']):
             with col:
                 matrix=result[key]; st.write(label)
-                st.dataframe(pd.DataFrame({'Token':tokens,'最佳Patch':matrix.argmax(-1),'峰值':matrix.max(-1)}),hide_index=True)
-                st.dataframe(pd.DataFrame(matrix,index=[f'{i}:{t}' for i,t in enumerate(tokens)]).style.background_gradient(cmap='coolwarm',axis=None,vmin=-1,vmax=1))
+                st.dataframe(pd.DataFrame({'Token':tokens,'最佳Patch':matrix.argmax(-1),'峰值':matrix.max(-1)}),hide_index=True,help_topic='region_token_table')
+                st.dataframe(pd.DataFrame(matrix,index=[f'{i}:{t}' for i,t in enumerate(tokens)]).style.background_gradient(cmap='coolwarm',axis=None,vmin=-1,vmax=1),help_topic='matrix')
     with st.expander('独立测试真实指标与模型版本'):
         st.caption(f"该类别独立Test：{per_concept['count']}个标注对，Pointing {per_concept['pointing']:.1%}；不是当前影像的诊断置信度。")
         st.caption(f"患者 {row['patient_id']} · 自定义 {row['split']} · 来源 NIH 官方分类test · 影像1024×1024 JPEG镜像")
         if result['boxes']:
-            st.dataframe([{'方法':name,**values} for name,values in result['metrics'].items()],hide_index=True)
+            st.dataframe([{'方法':name,**values} for name,values in result['metrics'].items()],hide_index=True,help_topic='region_metrics')
             st.caption('Pointing为峰值Patch中心命中真值框；没有预测框，不计算BBox IoU。框内响应质量与top20区域覆盖不是诊断准确率。')
         st.json({'checkpoint_sha256':result['checkpoint_sha256'],'best_epoch':e['best_epoch'],'test':{k:v['overall'] for k,v in methods.items()},'center_pointing':e['results']['test']['center_pointing']})
     st.caption('数据：NIH Clinical Center；Wang et al., CVPR 2017。')

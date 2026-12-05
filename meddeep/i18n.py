@@ -53,9 +53,37 @@ class Interface:
         method = getattr(self.target, name)
         if name == 'columns':
             return lambda *a,**kw: [Interface(c) for c in method(*a,**kw)]
-        if name not in self.widgets | self.messages | {'image','dataframe'}: return method
+        if name not in self.widgets | self.messages | {'image','dataframe','json','line_chart','code','form'}: return method
         def render(*args, **kwargs):
             args = list(args)
+            from meddeep.ui_help import topic_for_control, topic_for_label, help_text, render_help, render_heading
+            locale = language()
+            topic = kwargs.pop('help_topic',None)
+            label = args[0] if args and isinstance(args[0],str) else ''
+            native_help = self.widgets | {'button','download_button','link_button','form_submit_button','metric'}
+            if topic is None:
+                if name in native_help: topic = topic_for_control(kwargs.get('key'),label)
+                elif name == 'image': topic = topic_for_label(kwargs.get('caption','')) or 'source_image'
+                elif name in {'subheader','header','expander'}: topic = topic_for_label(label)
+                elif name == 'markdown' and (label.startswith('#') or label.startswith('**检索结果')): topic = topic_for_label(label)
+                elif name in {'json','line_chart','code'}: topic = {'json':'metadata','line_chart':'training_history','code':'error_details'}[name]
+                elif name in {'warning','error','info','success'}:
+                    if '资源' in label or name == 'error': topic = 'error_details'
+                    elif '中文' in label or '英文医学查询' in label: topic = 'search_text'
+                    else: topic = topic_for_label(_st.session_state.get('nav','首页'))
+                elif name == 'form': topic = {'unified_query':'page_search','inspect_form':'page_interaction'}.get(label)
+            if topic:
+                if name in native_help and kwargs.get('key') not in {'language','nav'}:
+                    kwargs['help'] = kwargs.get('help') or help_text(topic,locale)
+                # 每个模块只在标题旁保留一个说明入口；不再为按钮/图片/表格
+                # 或折叠框额外插入独占一行的问号，避免撑开布局。
+                if name in {'header','subheader'}:
+                    return render_heading(self.target,label,topic,locale,2 if name=='subheader' else 1)
+                if name=='markdown' and label.startswith('#') and topic!='explore':
+                    return render_heading(self.target,label.lstrip('# '),topic,locale,min(len(label)-len(label.lstrip('#')),6))
+                if name=='markdown' and label.startswith('**检索结果'):
+                    return render_heading(self.target,label.strip('*'),topic,locale,4)
+            if 'help' in kwargs: kwargs['help'] = translate(kwargs['help'])
             if name in self.widgets:
                 key = kwargs.get('key')
                 # 翻译label会改变Streamlit widget ID。将既有原始值标记为用户状态，

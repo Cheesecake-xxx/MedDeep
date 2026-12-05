@@ -34,3 +34,7 @@ MS-CXR/CheXlocalize受各自访问条款限制，未取得完整授权数据，�
 ## 自主实现的边界
 
 残差MLP、InfoNCE、困难负例过滤、MaxSim、框面积软标签和训练循环由本项目实现，但均建立在已有研究方法上，不声称发明这些基础算法。代码不包含复制整套上游模型源码；对应论文与项目引用见README和docs/interview_guide.md。自主权重与上游预训练权重分开保存，公开包默认不分发任何权重。
+
+## OPUS-MT 中文翻译模型
+
+Helsinki-NLP/opus-mt-zh-en，Helsinki-NLP，模型卡： https://huggingface.co/Helsinki-NLP/opus-mt-zh-en ，许可 [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)；模型基于 OPUS-MT（Tiedemann and Thottingal, EAMT 2020）。模型权重由用户单独下载，不随本源码发布。

@@ -1,0 +1,270 @@
+{
+  "page_home": {
+    "zh": "这是功能入口。第一次使用可先进入“多模态智能检索”，输入英文描述找相关图像；想看概念对应的影像区域，再进入“医学概念定位”。下方三个演示无需上传文件。",
+    "en": "Start here. Use Multimodal Search to find images from English descriptions, or Concept Grounding to explore concept-conditioned image responses. Three built-in demos need no uploads."
+  },
+  "page_search": {
+    "zh": "在内置医学图文库中找相似内容。先选检索任务，填写英文文字或选择图像，再点击“开始检索”。默认Global是推荐路径；结果分数表示相似程度，不是患病概率。",
+    "en": "Find similar content in the built-in image-text library. Choose a task, enter English text or select an image, then click Search. Global is the default. Scores describe similarity, not disease probability."
+  },
+  "page_grounding": {
+    "zh": "选择一张内置胸片和一个受支持的医学概念，比较训练前后的区域响应。绿色框是人工标注；热图是模型响应，不是诊断，也不支持可靠的任意医学短语定位。",
+    "en": "Choose a built-in chest X-ray and a supported concept to compare responses before and after region supervision. Green boxes are annotations. Heatmaps are model responses, not diagnoses or reliable arbitrary-phrase grounding."
+  },
+  "page_interaction": {
+    "zh": "查看一句话中的小片段怎样与图像的小块匹配。提交英文文本后，选择Token或多个Token，观察矩阵、网格和热图变化。这里使用未做区域监督的Phase 3A方法。",
+    "en": "Explore how small text units match small image regions. Submit English text, select one or more tokens, and inspect the matrix, grid, and heatmap. This page uses Phase 3A without region supervision."
+  },
+  "page_comparison": {
+    "zh": "对同一个图文查询，并排看全局排序、纯局部排序和融合重排。重点比较名次与结果变化；不同方法的原始分数没有校准，不能当作同一尺度。图像搜图和联合查询只提供全局结果。",
+    "en": "Compare global ranking, local ranking, and fusion reranking for the same image-text query. Compare ranks and returned items; raw scores are not calibrated across methods. Image-to-image and joint queries use global results only."
+  },
+  "page_models": {
+    "zh": "查看各阶段模型的结构、可训练参数、实际训练记录和已有评价。Frozen是预训练基线；Phase 2头和Phase 3B局部头由本项目训练。保留未获得提升的结果。",
+    "en": "Inspect model architectures, trainable parameters, actual training history, and recorded evaluations. Frozen is the pretrained baseline; Phase 2 and Phase 3B heads were trained in this project. Negative results are retained."
+  },
+  "page_system": {
+    "zh": "查看当前Python、PyTorch、CPU/GPU和数据来源，排查运行环境问题。公开数据入口是获取说明，不代表本机已安装该数据；授权与访问限制仍然适用。",
+    "en": "Inspect Python, PyTorch, CPU/GPU, and data sources to troubleshoot the environment. Dataset links explain access and do not imply local availability; authorization requirements still apply."
+  },
+  "language": {
+    "zh": "切换界面说明的中文或英文。不会翻译你的医学查询、原始图注或Token，也不会改变模型结果。医学文本仍请用英文。",
+    "en": "Switch interface explanations between Chinese and English. Queries, source captions, tokens, and model outputs are not translated. Enter medical text in English."
+  },
+  "nav": {
+    "zh": "选择要使用的页面。检索和概念定位是两个主要功能；细粒度交互、检索对比及模型中心用于理解算法；系统信息用于查看环境和来源。",
+    "en": "Choose a page. Search and Concept Grounding are the main functions. Interaction, Comparison, and Model Center explain algorithms; System Information lists the environment and sources."
+  },
+  "device": {
+    "zh": "cpu使用处理器，兼容性较好；cuda使用已准备好的NVIDIA显卡，通常更快。这里只切换推理设备，不会训练模型。换设备后需重新提交检索或交互查询。",
+    "en": "cpu uses the processor; cuda uses the configured NVIDIA GPU and is usually faster. This switches inference only, without training. Resubmit search or interaction queries after changing devices."
+  },
+  "task": {
+    "zh": "文本搜图：用英文找图像；图像搜文：找与所选图像匹配的图注；图像搜图：找相似影像；图文联合：把英文文字和所选图像一起用于查询。",
+    "en": "Text to Image finds images from English text. Image to Text finds matching captions. Image to Image finds similar images. Joint search combines English text and the selected image."
+  },
+  "search_text": {
+    "zh": "输入你想找的影像描述，例如“Chest X-ray with pleural effusion.”。仅文本搜图和图文联合模式使用这段文字；其他模式中该框禁用。中文自由输入尚未验证。",
+    "en": "Describe the desired image, for example “Chest X-ray with pleural effusion.” Only text-to-image and joint search use this field; it is disabled in other modes. Chinese free-text queries are not validated."
+  },
+  "search_image": {
+    "zh": "从真实内置库选一个图像ID，无需上传。图像搜文、图像搜图和联合检索会使用它；纯文本搜图不使用这个选择。结果详情可以查看原图与原始图注。",
+    "en": "Choose a real built-in image ID; no upload is needed. Image-to-text, image-to-image, and joint search use it. Text-to-image ignores this selection. Expand result details to view images and paired captions."
+  },
+  "budget": {
+    "zh": "控制页面最多展示多少条结果。例如Top-K=5显示排名最靠前的5条。它不是训练参数，也不是模型准确率。",
+    "en": "Sets the maximum number of displayed results. Top-K=5 shows the five highest-ranked items. It is neither a training parameter nor an accuracy value."
+  },
+  "method": {
+    "zh": "Global把整段文字或整张图压成一个向量进行检索；Local MaxSim比较Token与Patch；Global + Local先全局召回再局部重排。后两者是实验功能，尚未证明可靠检索增益。",
+    "en": "Global compares one vector per text or image. Local MaxSim compares tokens and patches. Global + Local retrieves globally, then reranks candidates locally. The latter two are experimental, without established reliable retrieval gains."
+  },
+  "global_model": {
+    "zh": "Frozen BiomedCLIP是默认原始模型。另两项是本项目Phase 2训练的全局投影头，用于对照，正式评价没有超过Frozen。实验局部排序固定用原始模型，因此此框可能禁用。",
+    "en": "Frozen BiomedCLIP is the default original model. The other options are Phase 2 trained global projection heads, which did not surpass Frozen in formal evaluation. Experimental local ranking fixes the original model, so this control may be disabled."
+  },
+  "candidates": {
+    "zh": "只对Global + Local有作用：先取全局排名靠前的这些候选，再进行局部重排。候选数越多通常计算越多；系统保证至少包含要显示的Top-K条。Local MaxSim仍在整个演示库排序。",
+    "en": "Used by Global + Local: retrieve this many globally ranked candidates, then rerank them locally. More candidates generally require more computation. At least Top-K candidates are retained. Local MaxSim still ranks the entire demo library."
+  },
+  "alpha": {
+    "zh": "融合分数S=α×全局分数+(1−α)×局部分数。α=1只按全局分数排候选；α=0只按局部分数排已召回候选。仅用于演示比较，不会修改历史实验或在测试集上调参。",
+    "en": "Fusion uses S=α×global+(1−α)×local. α=1 ranks candidates globally; α=0 ranks recalled candidates locally. This is an interactive comparison and does not change recorded experiments or tune on test data."
+  },
+  "joint_weight": {
+    "zh": "只在图文联合检索中生效。越接近1越偏重文字，越接近0越偏重所选图像；中间值结合两者。其他模式中此框禁用。",
+    "en": "Applies only to joint image-text search. Values near 1 emphasize text; values near 0 emphasize the selected image. Intermediate values combine both. Disabled in other modes."
+  },
+  "inspect_image": {
+    "zh": "选择要分析的真实内置图像。这里分析这一张图与输入文本的对应关系，不会对整个图像库重新训练或建立区域标注。",
+    "en": "Choose the real built-in image to analyze against the text. This inspects one pair and neither retrains the library nor creates region annotations."
+  },
+  "inspect_text": {
+    "zh": "输入英文句子或短语，再点击“计算细粒度交互”。模型会把文本分成Token，包括可能的子词；no、not、without等否定词保留，不会简单删除。",
+    "en": "Enter an English sentence or phrase, then compute interaction. The model splits text into tokens, including possible subwords. Negations such as no, not, and without are retained."
+  },
+  "token": {
+    "zh": "Token是模型读取的文本小单元，可能是完整单词，也可能是子词。选一个查看它对196个图像Patch的响应；“整体文本”对有效Token响应取平均。高响应不代表理解了完整医学语义。",
+    "en": "A token is a text unit read by the model: a word or a subword. Select one to view its responses across 196 patches. Whole Text averages valid-token responses. A strong response does not prove full medical understanding."
+  },
+  "fragment": {
+    "zh": "可同时选择多个Token，热图对这些Token的响应取平均。非空多选优先于上方单Token选择；清空多选后恢复单Token或整体文本。否定词也可以选中进行对照。",
+    "en": "Select multiple tokens to average their responses. A nonempty span takes priority over the single-token selection above. Clear the span to return to the single token or whole text. Negation tokens can be included."
+  },
+  "opacity": {
+    "zh": "只改变热图盖在原图上的透明程度：0接近只看原图，1完整显示热图覆盖。不会改变模型相似度、排名或评价指标。裁剪外的区域保持原图。",
+    "en": "Changes heatmap overlay opacity only: 0 shows the original image, while 1 fully overlays the heatmap. Similarities, ranks, and metrics are unchanged. Areas outside the preprocessing crop remain original."
+  },
+  "ground_demo": {
+    "zh": "自由选择可自行挑胸片；成功、失败、退化案例会预设真实独立测试图像及对应概念。退化指训练后某些指标变差。少数演示案例不能代表总体性能。",
+    "en": "Choose freely or load a preset success, failure, or regression from independent testing. Regression means some responses worsened after training. A few selected examples do not represent overall performance."
+  },
+  "ground_partition": {
+    "zh": "test是独立患者测试集，适合演示；train参与过局部头训练；validation用于选择模型。它们是自定义患者级定位划分，不是NIH官方分类评价协议。切换这里只浏览，不会训练。",
+    "en": "test contains independent test patients; train was used to train the local heads, and validation selected the model. These are custom patient-level grounding splits, not the official NIH classification protocol. Browsing does not train."
+  },
+  "ground_image": {
+    "zh": "选择当前划分中的真实NIH胸片。图像ID用于查找影像，患者ID在详细指标中展示；一个患者的影像不会跨训练、验证、测试划分。",
+    "en": "Select a real NIH chest X-ray from the current split. Image IDs locate images; patient IDs appear in the detailed metrics. Images from one patient do not cross train, validation, and test splits."
+  },
+  "ground_concept": {
+    "zh": "从训练支持的八类医学概念中选择，系统使用固定英文类别提示，不是医生原始报告。优先列出该图已有框标注的类别；其他类别没有框不能解释为阴性。",
+    "en": "Choose one of eight supported concepts. The model uses a fixed English class prompt, not an original radiologist report. Annotated classes appear first. Missing boxes for another class do not establish a negative finding."
+  },
+  "ground_token": {
+    "zh": "选择一个概念Token，查看它的局部响应；“整体概念”对概念提示中的有效Token取平均。这仅切换查看方式，不更改模型或整体独立测试指标。",
+    "en": "Select a concept token to inspect its response. Whole Concept averages valid tokens in the concept prompt. This changes the view, not the model or recorded independent-test metrics."
+  },
+  "ground_boxes": {
+    "zh": "显示或隐藏该图、该概念已有的绿色人工边界框。它们来自真实数据标注，不是模型预测；没有框时不能判断这个概念的定位对错。",
+    "en": "Show or hide green human-annotated boxes for the selected image and concept. They are real annotations, not model predictions. Without boxes, grounding correctness cannot be assessed for that concept."
+  },
+  "submit_search": {
+    "zh": "按当前任务和已填写参数执行一次真实模型检索。修改表单后需再次点击才更新结果；首次模型载入或局部特征缓存可能较慢。不会进行训练。",
+    "en": "Run real-model retrieval with the submitted task and settings. Click again after editing the form to refresh results. Initial model loading or local-feature caching may take longer. No training occurs."
+  },
+  "submit_interaction": {
+    "zh": "计算当前所选图像与英文文本的真实Token-Patch相似度，显示196个Patch响应、MaxSim和矩阵。修改输入后需再次点击提交。",
+    "en": "Compute actual token-patch similarities for the selected image and English text, including 196-patch responses, MaxSim, and the matrix. Submit again after changing inputs."
+  },
+  "result": {
+    "zh": "每张卡是当前方法的一条候选及其原始配对图注。排名1最靠前。Global/全局余弦是整图整句相似度，Local是细粒度匹配分数，融合是加权排序分数；它们不是诊断置信度。名次变化为“原全局名次−当前名次”，正数表示上升。",
+    "en": "Each card is a retrieved candidate with its original paired caption. Rank 1 comes first. Global cosine compares whole images and texts; Local is fine-grained matching; fusion is a weighted ranking score. None is diagnostic confidence. Rank change = original global rank − current rank; positive means an improvement."
+  },
+  "details": {
+    "zh": "展开查看大图、原始图注、配对ID、医学概念CUI、来源与数据版本。CUI是医学概念标识符，不是诊断标签或模型预测。未提供的论文映射不会补造。",
+    "en": "Expand for the full image, original caption, pair ID, medical CUIs, sources, and data version. A CUI identifies a medical concept; it is not a diagnosis or model prediction. Missing paper mappings are not invented."
+  },
+  "source_image": {
+    "zh": "这是数据集中的真实原图或对应候选图。图注是原始配对文本，不是系统新生成的诊断报告。可在结果详情核对来源与原始配对。",
+    "en": "This is an actual source or candidate image. Its caption is original paired text, not a newly generated diagnostic report. Check details for provenance and pairing."
+  },
+  "patch_grid": {
+    "zh": "模型将缩放并中心裁剪后的224×224输入切为14×14=196块。编号从0开始，按行从左到右、从上到下。蓝线是Patch网格，红框是当前文本响应最大的Patch；不是人工标注框。",
+    "en": "The resized, center-cropped 224×224 input is divided into 14×14=196 patches. Zero-based indices run left-to-right, top-to-bottom. Blue lines show patches; the red outline marks the peak response, not an annotated box."
+  },
+  "response_image": {
+    "zh": "颜色来自真实Token-Patch余弦相似度，固定范围[-1,1]。高响应只说明该投影空间中更相似，不证明病灶或诊断。热图按预处理裁剪坐标映射回原图，裁剪外不染色。",
+    "en": "Colors come from actual token-patch cosine similarities with a fixed [-1,1] range. Strong responses indicate similarity in the projected space, not confirmed lesions or diagnoses. Responses are mapped back through the crop geometry; outside-crop areas stay uncolored."
+  },
+  "ground_original": {
+    "zh": "原始NIH胸片；绿色框（若打开）是所选概念的人工标注。没有人为更改医学影像内容；框也不代表框内每个像素都异常。",
+    "en": "Original NIH chest X-ray. Green boxes, when enabled, are annotations for the selected concept. Image content is unchanged. Not every pixel inside a box is necessarily abnormal."
+  },
+  "ground_before": {
+    "zh": "Phase 3A把预训练投影应用到局部Token和Patch，没有用区域标注训练。此图作为未监督对照，不能仅凭热图外观声称定位正确。",
+    "en": "Phase 3A applies pretrained projections to local tokens and patches without region-supervised training. It is an unsupervised reference; visual appearance alone cannot establish grounding accuracy."
+  },
+  "ground_after": {
+    "zh": "Phase 3B冻结BiomedCLIP，训练独立的文本和Patch局部头，使用真实边界框生成的Patch软监督。仅支持八类固定概念，可能失败；绿色人工框仍不是模型输出。",
+    "en": "Phase 3B freezes BiomedCLIP and trains separate local text and patch heads using patch soft targets from real boxes. It supports eight fixed concepts and can fail. Green annotated boxes are not model predictions."
+  },
+  "maxsim": {
+    "zh": "全局余弦比较整句与整图。文本→图像MaxSim对每个有效Token找最相似Patch，再平均；当前片段只统计选中的Token。两个分数未校准，不能比较谁的数值更大就认为谁更准确。",
+    "en": "Global cosine compares the whole text and image. Text-to-image MaxSim finds each valid token's best patch and averages those maxima; span MaxSim uses selected tokens only. Scores are uncalibrated; larger absolute values across methods do not imply greater accuracy."
+  },
+  "token_table": {
+    "zh": "每行一个Token。字符区间对应原始英文文本位置；最佳Patch是该Token响应最大的块。行=Patch编号整除14，列=编号除14的余数，均从0开始。",
+    "en": "Each row represents a token. Character offsets refer to the original English text. Best Patch is its peak-response patch. Row = index // 14 and column = index % 14, both zero-based."
+  },
+  "matrix": {
+    "zh": "每行一个Token，每列一个Patch，共196列；每个格子是归一化局部向量的余弦相似度。颜色固定[-1,1]。查看一行可理解这个Token偏向哪些图像块，但不等于已验证医学定位。",
+    "en": "Rows are tokens; the 196 columns are image patches. Each cell is cosine similarity between normalized local vectors, with a fixed [-1,1] color range. A row shows which patches match a token; it does not establish validated medical grounding."
+  },
+  "patch_token_table": {
+    "zh": "这个14×14表格中的数字是Token列表中的索引：每个Patch最偏向哪个有效Token。它显示的是Token编号，不是相似度大小，也不是疾病类别编号。",
+    "en": "Numbers in this 14×14 table are indices into the token list: each patch's best-matching valid token. They are token indices, not similarity values or disease class IDs."
+  },
+  "region_token_table": {
+    "zh": "每行显示一个概念Token、响应最高的Patch编号以及峰值余弦相似度。Patch按14×14网格从0编号；单个峰值不能作为诊断置信度。",
+    "en": "Each row lists a concept token, its best patch index, and peak cosine similarity. Patches are zero-based on a 14×14 grid. A single peak is not diagnostic confidence."
+  },
+  "region_metrics": {
+    "zh": "pointing：最高响应Patch中心是否落入人工框；mass_in_box_union：归一化响应落入人工框并集的质量；top20_region_coverage：响应最高的40个Patch覆盖多少标注区域。box_area_fraction是标注区域面积占比。这些是区域响应指标，不是诊断准确率，也不是预测框IoU。",
+    "en": "pointing: whether the peak-patch center hits an annotated box. mass_in_box_union: normalized response mass within annotated-box unions. top20_region_coverage: annotated-region coverage by the top 40 patches. box_area_fraction: annotated area fraction. These are response metrics, not diagnostic accuracy or predicted-box IoU."
+  },
+  "retrieval_metrics": {
+    "zh": "Recall@K表示正确配对是否进入前K名的查询比例；MRR是正确配对名次倒数的平均。通常越高越好。请同时看方向、划分和候选数；不同候选规模的成绩不能直接比较。",
+    "en": "Recall@K is the fraction of queries whose correct pair appears in the top K. MRR averages the reciprocal rank of the correct pair; higher is generally better. Compare direction, split, and candidate count as well; scores from different candidate-library sizes are not directly comparable."
+  },
+  "model_table": {
+    "zh": "参数量表示模型中的可学习数值数量，不等于准确率；“可训练参数”仅统计训练的部分。冻结表示保留原权重、不在该阶段更新。Phase 2的全局头不能直接作为Patch局部头使用。",
+    "en": "Parameter count measures learnable values, not accuracy. Trainable parameters count only the trained components. Frozen weights are not updated in that phase. Phase 2 global heads are not interchangeable with local patch heads."
+  },
+  "model_frozen": {
+    "zh": "Microsoft发布的BiomedCLIP预训练双塔，分别编码医学图像和英文文本到公共空间。本项目默认冻结使用；不是本项目从零训练的基础模型。",
+    "en": "Microsoft's pretrained BiomedCLIP dual encoder maps medical images and English text into a shared space. It is frozen by default here, not a foundation model trained from scratch in this project."
+  },
+  "model_infonce": {
+    "zh": "Phase 2在冻结的全局特征上训练两个残差投影头，用对称InfoNCE拉近配对、区分其他样本。正式评价未超过原始BiomedCLIP，因此保留作实验对照。",
+    "en": "Phase 2 trains two residual projection heads on frozen global features with symmetric InfoNCE, pulling pairs together and contrasting other examples. It did not surpass original BiomedCLIP and remains an experimental comparison."
+  },
+  "model_hard": {
+    "zh": "在Phase 2残差头基础上，加入仅从训练集挖掘的难分负样本。困难负例不是随意取测试样本；本实验也未超过Frozen，不能认为更复杂就更好。",
+    "en": "Adds hard negatives mined only from training data to the Phase 2 residual heads. Test examples are not mined as negatives. This experiment also did not surpass Frozen; greater complexity does not guarantee improvement."
+  },
+  "model_local": {
+    "zh": "Phase 3A复用预训练投影计算Token-Patch相似度和MaxSim，无新增可训练参数，无区域监督；没有获得可靠全局检索增益。适合观察匹配机制，不作为已验证定位模型。",
+    "en": "Phase 3A reuses pretrained projections for token-patch similarity and MaxSim, with no added trainable parameters or region supervision. It showed no reliable global retrieval gain. Use it to explore matching, not as validated grounding."
+  },
+  "model_grounding": {
+    "zh": "Phase 3B使用独立Text/Patch 768→256→128局部头，共462,592可训练参数，冻结BiomedCLIP。真实框监督改善独立患者测试区域指标，但只支持八类概念，不是开放词汇或临床诊断模型。",
+    "en": "Phase 3B uses separate Text/Patch 768→256→128 heads with 462,592 trainable parameters and frozen BiomedCLIP. Real-box supervision improved independent-patient response metrics, but support is limited to eight concepts, not open-vocabulary or clinical diagnosis."
+  },
+  "training_history": {
+    "zh": "横轴是实际训练轮次epoch；train_loss为训练损失，validation_loss为验证损失。损失下降表示优化目标改善，不保证检索指标提升。这里只读取历史日志，不会启动新训练。",
+    "en": "The x-axis is the recorded training epoch. train_loss and validation_loss are training and validation losses. Lower loss does not guarantee better retrieval metrics. This reads historical logs and launches no training."
+  },
+  "metadata": {
+    "zh": "这是用于追溯的原始字段：split是数据划分，revision是来源版本，sha256是文件指纹，用于检查内容或权重是否一致。它们不是医学预测值，不需要手动修改。",
+    "en": "These raw provenance fields include the data split, source revision, and SHA256 file fingerprint used to check identity. They are not medical predictions and need no manual editing."
+  },
+  "submitted_settings": {
+    "zh": "这里记录上次点击提交时实际使用的查询和参数。你改动表单后，旧结果仍对应旧设置，直到再次提交。界面语言切换不会改写这些原始记录。",
+    "en": "These are the settings actually used for the last submitted query. Editing the form does not update old results until you submit again. Language switching does not rewrite these raw records."
+  },
+  "advanced": {
+    "zh": "这里放可选的专业参数。第一次使用可以保持默认；先理解普通检索，再对比不同模型、候选数或融合权重。交互式查看不会改变已记录的正式实验。",
+    "en": "Optional advanced controls. Keep defaults on your first visit; then compare models, candidate counts, or fusion weights. Interactive exploration does not change recorded formal experiments."
+  },
+  "error_details": {
+    "zh": "这里保留本地资源或运行错误的原始信息，方便排查路径、模型文件或显存问题。没有成功结果时不会用模拟数据替代。",
+    "en": "Raw resource or runtime errors help diagnose paths, missing model files, or GPU memory issues. Failed results are not replaced with simulated data."
+  },
+  "source": {
+    "zh": "打开原始数据集或论文的公开来源页面，帮助核对出处、许可和访问要求。链接存在不代表该资料已获得本地访问授权。",
+    "en": "Open the original dataset or paper source to check provenance, licensing, and access requirements. A link does not imply authorized local access."
+  },
+  "save_image": {
+    "zh": "把当前真实图像保存到你的电脑，不会下载整个数据集，也不会把热图当作诊断报告。使用时仍需遵守来源许可。",
+    "en": "Save the current real image to your computer, not the entire dataset. It does not export a diagnostic report. Source licensing still applies."
+  },
+  "count_parameters": {
+    "zh": "加载本地原始模型并统计参数数量，首次可能需要等待。这只是读取和统计权重，不会训练或改变权重。",
+    "en": "Load the original local model and count its parameters. Initial loading may take time. This only reads and counts weights; it does not train or modify them."
+  },
+  "runtime": {
+    "zh": "展示当前实际运行环境。Python是程序语言运行时，PyTorch是模型计算框架，推理设备决定使用CPU还是CUDA。GPU名称来自当前可用设备。",
+    "en": "Shows the actual environment. Python runs the program, PyTorch performs model computation, and the inference device selects CPU or CUDA. The GPU name comes from the available device."
+  },
+  "data_sources": {
+    "zh": "全局检索演示使用ROCOv2图文；区域监督使用NIH真实胸片框子集。基础模型来自官方BiomedCLIP。正式模型评价与小型内置演示库是不同范围。",
+    "en": "Global search demos use ROCOv2 image-text pairs; region supervision uses the real NIH bounding-box subset. The base model is official BiomedCLIP. Formal evaluations and the small built-in demo library cover different populations."
+  },
+  "demo_search": {
+    "zh": "按四种检索任务体验同一套真实图文库。点击进入后输入英文或选择图像，再提交查询；无需上传文件，不会生成新的训练数据。",
+    "en": "Explore four retrieval tasks using the real paired library. Enter English text or choose an image, then submit. No uploads or new training data are needed."
+  },
+  "demo_interaction": {
+    "zh": "进入细粒度页并预填包含no的英文示例，观察否定词Token、图像Patch及其响应。需要点击计算才得到当前示例的结果。",
+    "en": "Open the interaction page with an English example containing “no” to inspect negation tokens and patches. Click Compute to generate results for the example."
+  },
+  "demo_grounding": {
+    "zh": "进入医学概念页，使用内置真实测试案例对照模型响应和人工框。既有成功也有失败案例；展示个例不是总体准确率。",
+    "en": "Open concept grounding to compare model responses with annotations on real built-in test cases. Successes and failures are retained; individual examples are not overall accuracy."
+  },
+  "explore": {
+    "zh": "这些入口展示算法过程与实验记录。普通搜索不要求理解所有参数；可以先从首页两个主要功能开始，再按兴趣查看技术细节。",
+    "en": "These entries expose algorithms and experiment records. Ordinary searching does not require every technical parameter. Start with the two main functions, then explore details as needed."
+  }
+}

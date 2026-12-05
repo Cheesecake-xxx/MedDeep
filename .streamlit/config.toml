@@ -9,7 +9,7 @@ gatherUsageStats = false
 
 [theme]
 primaryColor = "#A94370"
-backgroundColor = "#FFF7FA"
-secondaryBackgroundColor = "#FCEEF4"
-textColor = "#49313F"
+backgroundColor = "#F2E2E8"
+secondaryBackgroundColor = "#88425D"
+textColor = "#44303D"
 font = "sans serif"

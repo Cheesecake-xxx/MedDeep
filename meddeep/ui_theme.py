@@ -1,9 +1,12 @@
 """集中视觉系统：只生成CSS/SVG及展示组件，禁止参与模型或数据计算。"""
 import json
+import base64
+from functools import lru_cache
 from html import escape
 from urllib.parse import quote
 from meddeep.config import ROOT
-from meddeep.i18n import ui as st, translate
+from meddeep.i18n import ui as st, translate, language
+from meddeep.ui_help import help_markup, topic_for_label
 
 # 自绘圆角线性图标，统一Lucide风格；无CDN、字体下载或新增依赖。
 ICONS={
@@ -30,6 +33,19 @@ def css() -> str:
     config=theme(); variables=';'.join('--md-'+k.replace('_','-')+':'+v for k,v in config['colors'].items())
     variables+=';--md-font:'+config['font_family']+';--md-radius:'+config['radius']+';--md-shadow:'+config['shadow']+';--md-content-width:'+config['content_width']
     rules='''
+    .md-context-help-row {position:relative;display:flex;justify-content:flex-end;min-height:20px;margin:0 0 .2rem;}
+    .md-context-help {position:relative;width:22px;flex-shrink:0;margin-left:auto;color:var(--md-text);}
+    .md-context-help summary {list-style:none;display:flex;align-items:center;justify-content:center;width:21px;height:21px;border:1px solid var(--md-action);border-radius:50%;font:600 13px/1 var(--md-font);color:var(--md-action);background:var(--md-soft);cursor:help;user-select:none;}
+    .md-context-help summary::-webkit-details-marker {display:none;}
+    .md-context-help summary:focus-visible {outline:2px solid var(--md-action);outline-offset:3px;}
+    .md-context-help-body {display:none;position:absolute;top:100%;right:0;padding:14px 16px;width:min(340px,calc(100vw - 3rem));box-sizing:border-box;background:var(--md-card);color:var(--md-text);border:1px solid var(--md-border);border-radius:12px;box-shadow:var(--md-shadow);font-size:.88rem;line-height:1.8;font-weight:400;letter-spacing:normal;white-space:normal;z-index:1000;}
+    .md-context-help:hover>.md-context-help-body,.md-context-help:focus-within>.md-context-help-body,.md-context-help:has(details[open])>.md-context-help-body {display:block;}
+    .md-context-help-data {justify-content:flex-start;}
+    .md-context-help-data>.md-context-help {position:static;margin-left:0;}
+    .md-context-help-data .md-context-help-body {left:0;right:auto;width:min(340px,100%);}
+    .md-feature-heading .md-context-help {margin-left:auto;}
+    [data-testid="stTooltipIcon"] {color:var(--md-action);}
+
     html,body,[data-testid="stAppViewContainer"],button,input,textarea,select {font-family:var(--md-font);}
     [data-testid="stAppViewContainer"],.stApp {background:var(--md-background);color:var(--md-text);}
     [data-testid="stHeader"] {background:var(--md-background);}
@@ -101,7 +117,7 @@ def css() -> str:
     [class*="st-key-md_card_home_explore_"] .md-feature-heading {gap:8px;}
     [class*="st-key-md_card_home_explore_"] .md-feature-icon {width:32px;height:32px;border-radius:9px;}
     [class*="st-key-md_card_home_explore_"] .md-feature-icon svg {width:18px;height:18px;}
-    [class*="st-key-md_card_home_explore_"] .md-feature-heading h3 {font-size:1rem;white-space:nowrap;}
+    [class*="st-key-md_card_home_explore_"] .md-feature-heading h3 {font-size:1rem;white-space:normal;}
     [data-testid="stImageCaption"] {color:var(--md-secondary);opacity:1;}
     .md-model-label {display:inline-block;padding:3px 9px;background:var(--md-soft);color:var(--md-action);border:1px solid var(--md-border);border-radius:7px;font-size:.78rem;margin-bottom:.6rem;}
     .meddeep-empty {padding:1.8rem;border:1px dashed var(--md-border);background:var(--md-card);border-radius:var(--md-radius);color:var(--md-secondary);margin-top:1rem;}
@@ -112,7 +128,7 @@ def css() -> str:
     for i,name in enumerate(['home','search','focus','grid','compare','model','info']):
         svg=icon(name).replace('currentColor','black'); mask='url("data:image/svg+xml,'+quote(svg,safe='')+'")'
         rules+=f'''[data-testid="stSidebar"] label:has(input[value="{i}"]) p::before {{content:"";width:19px;height:19px;display:inline-block;flex-shrink:0;background:currentColor;mask:{mask} center/contain no-repeat;-webkit-mask:{mask} center/contain no-repeat;}}'''
-    return ':root{'+variables+'}'+rules.replace('专业探索',translate('专业探索'))
+    return ':root{'+variables+'}'+rules.replace('专业探索',translate('专业探索'))+dashboard_css()
 
 
 def inject_theme():
@@ -126,11 +142,13 @@ def sidebar_brand():
 def sidebar_status(device:str,cuda_available:bool):
     label='GPU · CUDA' if device=='cuda' else 'CPU · 本地推理'
     availability='CUDA 可用' if cuda_available else 'CPU 模式可用'
-    st.markdown('<div class="md-sidebar-footer"><span class="md-status-dot"></span>'+escape(label)+'<br>'+escape(availability)+' · 无需上传<br>教学研究，不用于临床诊断</div>',unsafe_allow_html=True)
+    st.markdown('<div class="md-sidebar-footer"><span class="md-status-dot"></span>'+escape(label)+'<br>'+escape(availability)+' · 无需上传<br>教学研究，不用于临床诊断</div>',unsafe_allow_html=True,help_topic='runtime')
 
 
-def feature_heading(title:str,name:str):
-    st.markdown('<div class="md-feature-heading"><span class="md-feature-icon">'+icon(name)+'</span><h3>'+escape(title)+'</h3></div>',unsafe_allow_html=True)
+def feature_heading(title:str,name:str,show_help:bool=True):
+    topic=topic_for_label(title)
+    hint=help_markup(topic,language(),inline=True) if topic and show_help else ''
+    st.markdown('<div class="md-feature-heading"><span class="md-feature-icon">'+icon(name)+'</span><h3>'+escape(title)+'</h3>'+hint+'</div>',unsafe_allow_html=True)
 
 
 def card(key:str):
@@ -144,3 +162,148 @@ def model_card(title:str,kind:str,parameters:str,status:str):
         feature_heading(title,'model')
         st.write(parameters)
         st.caption(status)
+
+
+@lru_cache(maxsize=1)
+def hero_data() -> str:
+    path=ROOT/'docs/assets/pink/14_medical_glow_cutout.png'
+    return 'data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode('ascii') if path.exists() else ''
+
+
+def dashboard_css() -> str:
+    """参考玫瑰色医疗仪表盘的展示试版；科学图像不参与主题着色。"""
+    rules=r"""
+    [data-testid="stAppViewContainer"],.stApp {background:linear-gradient(130deg,var(--md-canvas-top),var(--md-canvas-bottom) 70%);}
+    [data-testid="stHeader"] {background:transparent;}
+    .block-container {padding:1.4rem 1.8rem 3rem;}
+    [data-testid="stMainBlockContainer"] {padding-top:2.5rem;}
+    [data-testid="stSidebar"] {background:linear-gradient(155deg,var(--md-sidebar),var(--md-sidebar-end));border:1px solid rgba(255,255,255,.2);border-radius:22px;margin:14px 0 14px 14px;height:calc(100vh - 28px);color:var(--md-sidebar-text);box-shadow:0 15px 45px rgba(93,44,64,.12);}
+    [data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top:.8rem;}
+    [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top:.3rem;}
+    [data-testid="stSidebar"] [data-testid="stSidebarHeader"] {height:48px;min-height:48px;padding:6px 14px;}
+    [data-testid="stSidebar"] label[data-baseweb="radio"] [data-testid="stMarkdownContainer"] p {color:var(--md-sidebar-text)!important;}
+    [data-testid="stSidebar"] [data-testid="stTooltipIcon"] svg {color:var(--md-sidebar-secondary);}
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,[data-testid="stSidebar"] [data-testid="stCaptionContainer"], [data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stWidgetLabel"] {color:var(--md-sidebar-secondary);}
+    [data-testid="stSidebar"] label[data-baseweb="radio"] {color:var(--md-sidebar-text);padding:11px 12px;}
+    [data-testid="stSidebar"] label[data-baseweb="radio"]:hover {background:rgba(255,255,255,.10);}
+    [data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.10);box-shadow:none;}
+    [data-testid="stSidebar"] label:has(input[value="3"])::before {color:var(--md-sidebar-secondary);}
+    [data-testid="stSidebar"] .md-brand {color:var(--md-sidebar-text);margin:0 0 1.5rem;}
+    [data-testid="stSidebar"] .md-brand-name {font-size:1.8rem;}
+    [data-testid="stSidebar"] .md-brand-tag {color:var(--md-sidebar-secondary);font-size:.57rem;}
+    [data-testid="stSidebar"] .md-brand-mark {background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.2);color:white;}
+    [data-testid="stSidebar"] .md-sidebar-footer {border-color:rgba(255,255,255,.20);color:var(--md-sidebar-secondary);}
+    [data-testid="stSidebar"] .md-status-dot {background:#BCE6C8;}
+    [data-testid="stSidebar"] [data-testid="stTooltipIcon"] {color:var(--md-sidebar-secondary);}
+    [data-testid="stSidebar"] [data-testid="stExpander"] {background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);}
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary {color:var(--md-sidebar-text);}
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary p {color:var(--md-sidebar-text);}
+    [data-testid="stSidebar"] .md-context-help summary {background:rgba(255,255,255,.12);color:white;border-color:rgba(255,255,255,.65);}
+    [data-testid="stSidebar"] .md-context-help-body {color:var(--md-text);}
+    [data-testid="stSidebar"] [data-baseweb="select"]>div {background:#FFF8FB;}
+    [class*="st-key-md_card_"] {border:1px solid rgba(255,255,255,.72);padding:1.2rem;}
+    [data-testid="stForm"],[data-testid="stExpander"] {box-shadow:var(--md-shadow);}
+    .md-topbar {display:flex;align-items:center;justify-content:space-between;margin:.1rem 0 .7rem;gap:16px;color:var(--md-text);}
+    .md-topbar-title {font-size:.84rem;font-weight:650;letter-spacing:.05em;}
+    .md-topbar-sub {color:var(--md-secondary);font-size:.77rem;margin-top:3px;}
+    .md-topbar-badge {display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);padding:8px 13px;border-radius:100px;font-size:.72rem;white-space:nowrap;}
+    .st-key-md_hero_panel {background-color:#8C4C67;background-size:cover;background-position:center;min-height:430px;border-radius:20px;padding:1.25rem 1.6rem 1.5rem;box-shadow:0 12px 30px rgba(101,49,72,.12);}
+    .st-key-md_hero_panel .md-hero {padding:.15rem 0 0;max-width:64%;}
+    .st-key-md_hero_panel .md-eyebrow {color:#FFF0F5;font-size:.64rem;letter-spacing:.18em;margin-bottom:1rem;}
+    .st-key-md_hero_panel .md-hero h1 {color:white;font-size:clamp(1.9rem,2.7vw,3rem);font-weight:550;line-height:1.38;letter-spacing:-.035em;}
+    .st-key-md_hero_panel .md-hero .md-intro {color:#FFF5F9;font-size:.92rem;line-height:1.8;max-width:330px;margin:1rem 0 .7rem;}
+    .md-hero-disclosure {color:#FFF2F7;font-size:.66rem;line-height:1.6;max-width:300px;}
+    .st-key-md_hero_panel .md-context-help-row {justify-content:flex-start;}
+    .st-key-md_hero_panel .md-context-help-row>.md-context-help {margin-left:0;}
+    .st-key-md_hero_panel .md-context-help-body {left:0;right:auto;}
+    .st-key-md_hero_panel [data-testid="stButton"] button[kind="primary"] {background:var(--md-hero-action);border-color:var(--md-hero-action);color:white;padding:.6rem 1.2rem;}
+    .st-key-md_hero_panel [data-testid="stButton"] button[kind="primary"]:hover {background:var(--md-hero-action-hover);}
+    .md-overview-stack {display:grid;gap:12px;min-height:430px;}
+    .md-overview-stat {background:var(--md-card);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:15px 18px;box-shadow:var(--md-shadow);display:flex;justify-content:space-between;align-items:center;gap:12px;}
+    .md-stat-label {color:var(--md-secondary);font-size:.76rem;line-height:1.4;}
+    .md-stat-value {color:var(--md-text);font-size:1.8rem;line-height:1.2;font-weight:650;margin:4px 0;letter-spacing:-.04em;}
+    .md-stat-detail {font-size:.68rem;color:var(--md-secondary);line-height:1.4;}
+    .md-stat-symbol {width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--md-soft);color:var(--md-action);flex-shrink:0;}
+    .md-section-kicker {font-size:.68rem;letter-spacing:.15em;font-weight:650;color:var(--md-secondary);margin:.65rem 0 0;}
+    [class*="st-key-md_card_home_explore_"] {padding:.9rem;}
+    [class*="st-key-md_card_home_explore_"] .md-feature-heading {align-items:center;}
+    [class*="st-key-md_card_home_demo_"] {min-height:225px;}
+    @media(min-width:1000px) {[data-testid="stSidebar"] {width:280px!important;min-width:280px!important;max-width:280px!important;}}
+    @media(max-width:1100px) {.block-container {padding-left:1.15rem;padding-right:1.15rem;} .st-key-md_hero_panel {padding:1rem;}.st-key-md_hero_panel .md-hero {max-width:75%;}.md-overview-stat {padding:14px 12px;}.md-stat-symbol {width:32px;height:32px;}}
+    @media(max-width:700px) {[data-testid="stSidebar"] {margin:0;border-radius:0;height:100vh;} .st-key-md_hero_panel {min-height:410px;} .st-key-md_hero_panel .md-hero {max-width:80%;} .md-overview-stack {grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;}.md-stat-symbol{display:none;} .md-topbar-badge {display:none;}}
+    """
+    asset=hero_data()
+    return rules+clean_layout_css()+integrated_canvas_css()+('.st-key-md_hero_panel::before{background-image:url("'+asset+'");}' if asset else '')
+
+
+
+def clean_layout_css() -> str:
+    """收拢说明入口和卡片间距，只修正指定搜索框的底色。"""
+    return r"""
+    [data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"] p {color:var(--md-sidebar-secondary);}
+    .md-feature-heading,.md-help-heading {position:relative;display:flex;align-items:center;justify-content:flex-start;gap:10px;}
+    .md-feature-heading {margin:0 0 .65rem;}
+    .md-feature-heading h3 {font-size:1.12rem;line-height:1.5;font-weight:600;padding:0;}
+    .md-help-heading {margin:.35rem 0 .7rem;}
+    .md-help-heading h1,.md-help-heading h2,.md-help-heading h3,.md-help-heading h4 {margin:0;padding:0;line-height:1.5;}
+    .md-help-heading h4 {font-size:1rem;}
+    .md-feature-heading .md-context-help,.md-help-heading .md-context-help {position:static;margin:0 0 0 2px;width:17px;}
+    .md-context-help summary {width:17px;height:17px;font-size:11px;font-weight:500;color:var(--md-secondary);background:transparent;border-color:#D9C5CF;}
+    .md-context-help summary:hover {color:var(--md-action);border-color:var(--md-action);}
+    .md-feature-heading .md-context-help-body,.md-help-heading .md-context-help-body {top:calc(100% + 4px);left:0;right:auto;width:min(340px,100%);}
+    [class*="st-key-md_card_home_"] {box-shadow:none;border:1px solid var(--md-border);}
+    [class*="st-key-md_card_home_explore_"] {padding:16px;min-height:132px;gap:12px;}
+    [class*="st-key-md_card_home_explore_"] .md-feature-heading {margin:0;gap:8px;height:48px;min-height:48px;}
+    [class*="st-key-md_card_home_explore_"] .md-feature-heading h3 {font-size:1rem;}
+    [class*="st-key-md_card_home_demo_"] {min-height:232px;padding:18px;gap:10px;}
+    [class*="st-key-md_card_home_demo_"] .md-feature-heading {min-height:48px;margin:0;}
+    [class*="st-key-md_card_home_demo_"] .md-feature-heading h3 {font-size:1.02rem;line-height:1.5;}
+    [class*="st-key-md_card_home_demo_"]>.stElementContainer:last-child,[class*="st-key-md_card_home_explore_"]>.stElementContainer:last-child {margin-top:auto;}
+    [class*="st-key-md_card_home_demo_"] [data-testid="stMarkdownContainer"] p {font-size:.90rem;line-height:1.75;}
+    [class*="st-key-md_card_home_"] [data-testid="stButton"] button {min-height:40px;font-weight:450;}
+    [class*="st-key-md_card_home_"] [data-testid="stButton"] button p {font-size:.9rem;}
+    /* 仅医学检索文本框：覆盖BaseWeb内层继承的深色背景，保留全站玫红。 */
+    .st-key-search_text [data-baseweb="input"],.st-key-search_text [data-baseweb="input"]>div,.st-key-search_text input {background-color:#FFF2F7!important;color:#44303D!important;}
+    .st-key-search_text input {-webkit-text-fill-color:#44303D;caret-color:#A94370;}
+    .st-key-search_text input::placeholder {color:#806B77;opacity:1;}
+    .st-key-search_text [data-baseweb="input"] {border-color:#EAD4DE;}
+    """
+
+
+
+def integrated_canvas_css() -> str:
+    """透明插画叠在整页渐变上，主视觉不再塞进独立深色卡片。"""
+    return r"""
+    [data-testid="stAppViewContainer"]:has(.md-home-canvas) {background:linear-gradient(116deg,#AA6482 0%,#C58FA6 41%,#E4C6D2 76%,#F5E9EE 100%);}
+    .block-container:has(.md-home-canvas) {position:relative;isolation:isolate;}
+    .block-container:has(.md-home-canvas)::before {content:"";position:absolute;inset:0 -1rem auto -1rem;height:575px;z-index:-1;pointer-events:none;background-size:720px auto;background-position:calc(50% + 130px) 58px;background-repeat:no-repeat;}
+    .st-key-md_hero_panel {background:transparent!important;box-shadow:none;border:0;border-radius:0;min-height:430px;padding:1.4rem .4rem 1rem;}
+    .st-key-md_hero_panel .md-hero {max-width:64%;}
+    .st-key-md_hero_panel .md-hero h1 {font-size:clamp(2rem,2.7vw,2.9rem);line-height:1.35;font-weight:500;}
+    .st-key-md_hero_panel .md-hero .md-intro {font-size:.95rem;font-weight:400;max-width:315px;text-shadow:0 1px 3px rgba(75,33,54,.16);}
+    .st-key-md_hero_panel .md-eyebrow {margin-bottom:1.4rem;}
+    .md-topbar-title,.md-topbar-sub {color:#FFFFFF;}
+    .md-topbar-badge {background:rgba(255,255,255,.8);}
+    .md-overview-stat {box-shadow:0 3px 12px rgba(91,46,65,.035);}
+    .md-hero-disclosure {max-width:310px;font-size:.65rem;opacity:.94;}
+    @media(max-width:1400px) {.block-container:has(.md-home-canvas)::before {background-size:660px auto;background-position:calc(50% + 110px) 92px;} .st-key-md_hero_panel .md-hero {max-width:68%;}}
+    @media(max-width:1000px) {.block-container:has(.md-home-canvas)::before {background-size:580px auto;background-position:calc(50% + 150px) 110px;}.st-key-md_hero_panel .md-hero {max-width:76%;}}
+    @media(max-width:700px) {.block-container:has(.md-home-canvas)::before {background-size:550px auto;background-position:calc(50% + 190px) 120px;} .st-key-md_hero_panel .md-hero {max-width:80%;}}
+    """
+
+
+def integrated_canvas_css() -> str:
+    return r"""
+    .st-key-md_hero_panel {position:relative;isolation:isolate;overflow:hidden;border-radius:20px;min-height:430px;padding:1.5rem 1.7rem;background:linear-gradient(115deg,#A85F7B 0%,#BE849B 58%,#D6AAB9 100%);box-shadow:none;}
+    .st-key-md_hero_panel::before {content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-repeat:no-repeat;background-position:right center;background-size:auto 110%;}
+    .st-key-md_hero_panel .md-hero {max-width:55%;}
+    .st-key-md_hero_panel .md-hero h1 {color:white;font-size:clamp(1.9rem,2.7vw,2.8rem);line-height:1.35;}
+    .st-key-md_hero_panel .md-hero .md-intro {color:white;}
+    .md-feature-heading,.md-help-heading {justify-content:flex-start;gap:10px;}
+    .md-feature-heading h3,.md-help-heading h2,.md-help-heading h3 {flex:0 1 auto;margin:0;padding:0;}
+    .md-feature-heading .md-context-help,.md-help-heading .md-context-help {margin:0 0 0 3px;flex:0 0 17px;}
+    [class*="st-key-md_card_home_demo_"] .md-feature-heading {height:auto;min-height:48px;}
+    [class*="st-key-md_card_home_demo_"] [data-testid="stMarkdownContainer"] p {line-height:1.75;margin-top:4px;}
+    @media(max-width:1100px) {.st-key-md_hero_panel::before {background-size:auto 95%;background-position:calc(100% + 100px) center;}.st-key-md_hero_panel .md-hero {max-width:65%;}}
+    @media(max-width:700px) {.st-key-md_hero_panel::before {opacity:.55;background-position:calc(100% + 170px) center;}.st-key-md_hero_panel .md-hero {max-width:85%;}}
+    """

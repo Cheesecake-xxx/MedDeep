@@ -16,8 +16,10 @@ from meddeep.product import NAME,ENGLISH_NAME,apply_style,home,go
 from meddeep.ui_theme import sidebar_brand,sidebar_status,model_card,card
 
 st.set_page_config(page_title='MedDeep · Medical AI Studio',page_icon='🔬',layout='wide')
+with st.sidebar: sidebar_brand()
 st.sidebar.selectbox("Language / 语言", ["zh", "en"], format_func=lambda code: {"zh":"中文", "en":"English"}[code], key="language")
 st.sidebar.caption("界面语言不改变模型查询，医学文本请使用英文。")
+st.sidebar.caption("不清楚的地方，悬停或点击 ? 查看说明。")
 apply_style()
 
 @st.cache_resource(show_spinner=False)
@@ -38,7 +40,6 @@ def provenance(ids):
     with path.open(encoding='utf-8-sig',newline='') as f:
         return {r['ID']:r for r in csv.DictReader(f) if r['ID'] in ids}
 
-with st.sidebar: sidebar_brand()
 page=st.sidebar.radio('工作台导航',['首页','统一检索','医学概念定位','细粒度交互','检索对比','模型中心','数据准备'],
     format_func=lambda name:'系统信息' if name=='数据准备' else name,key='nav')
 with st.sidebar.expander('运行设置'):
@@ -47,6 +48,21 @@ with st.sidebar.expander('运行设置'):
     initial=devices.index('cuda') if os.environ.get('MEDDEEP_DEVICE')=='cuda' and 'cuda' in devices else 0
     device=st.selectbox('推理设备',devices,index=initial,key='device')
 with st.sidebar: sidebar_status(device,torch.cuda.is_available())
+with st.sidebar.expander('使用指南',expanded=False):
+    from meddeep.ui_help import help_text
+    from meddeep.i18n import language
+    guide_topics={
+        '首页':['page_home','explore'],
+        '统一检索':['task','budget','method','result'],
+        '医学概念定位':['page_grounding','ground_concept','ground_boxes','region_metrics'],
+        '细粒度交互':['token','fragment','matrix','maxsim'],
+        '检索对比':['page_comparison','candidates','alpha'],
+        '模型中心':['page_models','model_table','retrieval_metrics'],
+        '数据准备':['runtime','data_sources'],
+    }
+    for number,topic in enumerate(guide_topics[page],1):
+        st.write(str(number)+'. '+help_text(topic,language()))
+
 if page=='首页':
     home(); st.stop()
 st.title('MedDeep')
@@ -103,7 +119,10 @@ if page in ['统一检索','检索对比']:
             st.write('选择上方任务，文本查询输入英文，图像查询从内置库选择。图文联合检索同时使用文字与图像；每次点击“开始检索”提交。结果可展开大图、原始配对与来源。')
             st.caption('已内置真实头部CT图文示例，无需上传。全局检索为默认，局部与融合仅供专业探索。')
     methods=['Global Retrieval','Local MaxSim（实验性）','Global + Local（实验性）'] if mode in {'text_to_image','image_to_text'} else ['Global Retrieval']
+    from meddeep.translation import has_chinese,translate,validate,fixed_concept
+    query_language=st.selectbox('搜索语言',['自动识别','中文','English'],key='query_language')
     with st.form('unified_query'):
+        st.caption('支持中文或英文；中文翻译后需要确认。')
         text=st.text_input('英文医学文本',value=draft['text'],disabled=mode not in {'text_to_image','image_text_to_image'},key='search_text')
         image_id=st.selectbox('内置图像',ids,index=ids.index(draft['image']),key='search_image')
         k=st.slider('Top-K',1,20,5,key='budget')
@@ -118,6 +137,32 @@ if page in ['统一检索','检索对比']:
         st.caption('Local MaxSim在整个演示库排序；融合只重排候选。两者为实验功能，分数未校准，尚未证明可靠检索增益。固定使用原始BiomedCLIP，不应用Phase2投影。')
     if submit:
         st.session_state['search_draft']={'text':text,'image':image_id}
+        st.session_state.pop('translation_pending',None)
+        if mode in {'text_to_image','image_text_to_image'} and query_language=='English' and has_chinese(text):
+            st.error('English 模式请使用英文；中文请切换到自动识别或中文。')
+            submit=False
+        if submit and mode in {'text_to_image','image_text_to_image'} and has_chinese(text):
+            try:
+                translated=translate(text)
+            except (RuntimeError,FileNotFoundError,ValueError) as error:
+                translated=fixed_concept(text)
+                if translated is None: st.error(str(error)+' 可直接输入八类固定中文概念，例如“肺结节”。')
+                else: st.warning('本地翻译不可用，已使用固定概念词典；请确认译文。')
+            if translated:
+                st.session_state.pop('translation_edit',None)
+                st.session_state['translation_pending']={'original':text,'translation':translated,'image':image_id,'mode':mode,'mode_label':mode_label,'k':k,'candidates':candidates,'alpha':alpha,'text_weight':text_weight,'method':method,'model_name':model_name,'page':page,'device':device}
+            submit=False
+    pending=st.session_state.get('translation_pending')
+    if pending and pending['device']==device:
+        st.write('原始中文：'+pending['original'])
+        edited=st.text_area('修改翻译后的英文表达',value=pending['translation'],key='translation_edit')
+        for warning in validate(pending['original'],edited): st.warning(warning)
+        if st.button('确认译文并执行检索',key='confirm_translation'):
+            if not edited.strip() or has_chinese(edited): st.error('请填写不含中文的英文译文。')
+            else:
+                text=edited.strip(); image_id=pending['image']; mode=pending['mode']; mode_label=pending['mode_label']; k=pending['k']; candidates=pending['candidates']; alpha=pending['alpha']; text_weight=pending['text_weight']; method=pending['method']; model_name=pending['model_name']; submit=True
+                st.session_state.pop('translation_pending',None)
+    if submit:
         try:
             with st.spinner('真实模型检索中；首次局部请求可能需要建立缓存…'):
                 if page=='检索对比' and mode in {'text_to_image','image_to_text'} or method!='Global Retrieval':
@@ -133,7 +178,7 @@ if page in ['统一检索','检索对比']:
     result=st.session_state.get('search_result')
     if result and result['context']['device']==device:
         st.divider(); st.caption('本次检索：'+result['context']['mode']+' · '+(result['context']['text'] if result['context']['mode']=='文本搜图' else result['context']['image_id']))
-        with st.expander('查看已提交的完整查询设置'): st.json(result['context'])
+        with st.expander('查看已提交的完整查询设置'): st.json(result['context'],help_topic='submitted_settings')
         if 'comparison' in result:
             st.caption('基础模型：'+result['model'])
             if page=='检索对比':
@@ -147,7 +192,7 @@ if page in ['统一检索','检索对比']:
             for i,item in enumerate(result['global']['results']):
                 with columns[i%2]: cards([item],f'single_global_{i}')
     elif not submit:
-        st.markdown('<div class="meddeep-empty">准备好探索了吗？输入英文医学文本或选择内置图像，点击“开始检索”。</div>',unsafe_allow_html=True)
+        st.markdown('<div class="meddeep-empty">准备好探索了吗？输入英文医学文本或选择内置图像，点击“开始检索”。</div>',unsafe_allow_html=True,help_topic='submit_search')
 
 elif page=='细粒度交互':
     st.caption('演示场景二 · 修改英文文本，选择Token或片段，观察真实响应变化。')
@@ -186,14 +231,14 @@ elif page=='细粒度交互':
             columns[1].image(crop,caption=f'224×224 / 14×14 网格 · 最大响应 Patch {patch}',use_container_width=True)
             columns[2].image(blended,caption='原图坐标响应；裁剪外区域不染色',use_container_width=True)
         st.write({'整句全局余弦':round(r['global_score'],4),'整句文本→图像 MaxSim':round(r['local_score'],4),
-                  '当前片段 MaxSim':round(float(matrix[chosen].max(-1).mean()),4)})
+                  '当前片段 MaxSim':round(float(matrix[chosen].max(-1).mean()),4)},help_topic='maxsim')
         st.caption('全局与局部分数未校准；不能比较绝对数值。颜色固定映射 [-1,1]。')
         st.dataframe(pd.DataFrame({'Token':tokens,'字符区间':[str(x.tolist()) for x in r['query']['offsets']],
-            '最佳 Patch':r['token_best_patch'],'行':r['token_best_patch']//14,'列':r['token_best_patch']%14}),hide_index=True)
+            '最佳 Patch':r['token_best_patch'],'行':r['token_best_patch']//14,'列':r['token_best_patch']%14}),hide_index=True,help_topic='token_table')
         with st.expander('完整 Token-Patch 相似度矩阵',expanded=True):
             frame=pd.DataFrame(matrix,index=[f'{i}:{t}' for i,t in enumerate(tokens)])
-            st.dataframe(frame.style.background_gradient(cmap='coolwarm',axis=None,vmin=-1,vmax=1))
-        with st.expander('每个 Patch 的最佳 Token'): st.dataframe(pd.DataFrame(r['patch_best_token'].reshape(14,14)))
+            st.dataframe(frame.style.background_gradient(cmap='coolwarm',axis=None,vmin=-1,vmax=1),help_topic='matrix')
+        with st.expander('每个 Patch 的最佳 Token'): st.dataframe(pd.DataFrame(r['patch_best_token'].reshape(14,14)),help_topic='patch_token_table')
 
 elif page=='医学概念定位':
     from meddeep.grounding_ui import render
@@ -217,7 +262,7 @@ elif page=='模型中心':
     st.dataframe([{'模型':'Frozen BiomedCLIP','结构':'PubMedBERT + ViT / 512维','参数量':str(parameter_count),'状态':'冻结，默认'},
         {'模型':'Phase 2 InfoNCE','结构':'双残差 512→256→512','参数量':'525,825 可训练参数','状态':'7轮，最佳第2轮'},
         {'模型':'Phase 2 Hard Negative','结构':'同上 + train-only top4 negatives','参数量':'525,825 可训练参数','状态':'7轮，最佳第2轮'},
-        {'模型':'Phase 3A Local MaxSim','结构':'预训练投影外推 + Token/Patch MaxSim','参数量':'新增可训练参数 0','状态':'实验性，无区域监督训练'}],hide_index=True)
+        {'模型':'Phase 3A Local MaxSim','结构':'预训练投影外推 + Token/Patch MaxSim','参数量':'新增可训练参数 0','状态':'实验性，无区域监督训练'}],hide_index=True,help_topic='model_table')
     metrics=[]
     for variant in ['frozen','infonce','hard']:
         for split in ['validation','test']:
@@ -229,7 +274,7 @@ elif page=='模型中心':
     if r:
         for d,entries in r['methods'].items():
             for name in ['local_full',r['best_nontrivial_fusion']]: metrics.append({'模型':name,'划分':'validation','方向':d,'候选数':r['count'],**entries[name]['metrics']})
-    st.dataframe(metrics,hide_index=True)
+    st.dataframe(metrics,hide_index=True,help_topic='retrieval_metrics')
     region_run=report(ROOT/'outputs/phase3b/alignment/run.json')
     region_eval=report(ROOT/'outputs/phase3b/evaluation.json')
     if region_run and region_eval:
@@ -237,8 +282,8 @@ elif page=='模型中心':
             f"实际{region_run['epochs']}轮 · 最佳{region_run['best_epoch']}轮 · 八类固定概念，非开放词汇定位")
         st.markdown('### Phase 3B 区域监督模型')
         st.write({'架构':'冻结BiomedCLIP + 独立Text/Patch 768→256→128','可训练参数':region_run['parameter_count'],
-            '实际轮数':region_run['epochs'],'最佳轮数':region_run['best_epoch'],'状态':'8类概念提示，非开放词汇定位'})
-        st.dataframe([{'划分':split,'方法':name,**entry['overall']} for split,data in region_eval['results'].items() for name,entry in data['methods'].items()],hide_index=True)
+            '实际轮数':region_run['epochs'],'最佳轮数':region_run['best_epoch'],'状态':'8类概念提示，非开放词汇定位'},help_topic='model_grounding')
+        st.dataframe([{'划分':split,'方法':name,**entry['overall']} for split,data in region_eval['results'].items() for name,entry in data['methods'].items()],hide_index=True,help_topic='region_metrics')
     for variant in ['infonce','hard']:
         h=report(ROOT/'outputs/phase2'/variant/'history.json')
         if h:

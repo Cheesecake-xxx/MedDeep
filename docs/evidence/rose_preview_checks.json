@@ -1,0 +1,37 @@
+{
+  "theme": "Rose Medical Dashboard · Preview",
+  "ui_only": true,
+  "new_dependencies": false,
+  "training_added": false,
+  "protected_files": 109,
+  "all_protected_unchanged": true,
+  "generated_illustration": "docs/assets/pink/12_rose_hero.png",
+  "illustration_is_model_output": false,
+  "browser": {
+    "passed": 9,
+    "checks": [
+      "Real dashboard loads artwork and four factual capability cards",
+      "All sidebar navigation labels are white on dark rose",
+      "1366x900 laptop layout has no document horizontal overflow",
+      "English dashboard and help render without untranslated main text",
+      "Hero call to action opens actual retrieval page",
+      "Actual model retrieval returns results",
+      "Actual NIH images and response comparison preserved",
+      "Actual matrix renders and contextual help remains clickable",
+      "All seven routes render successfully"
+    ],
+    "screenshots": 9
+  },
+  "cpu_full": {
+    "tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5
+  },
+  "gpu_checks": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

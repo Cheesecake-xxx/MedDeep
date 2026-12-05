@@ -1,0 +1,52 @@
+{
+  "ui_only": true,
+  "training_added": false,
+  "new_dependencies": false,
+  "browser": {
+    "passed": 11,
+    "checks": [
+      "Homepage has nine inline module explanations and no floating help rows",
+      "Transparent hand and human artwork overlays the page gradient without an image card",
+      "Chinese explore and demo buttons align within two pixels",
+      "Inline module help opens on hover",
+      "1366px Chinese laptop layout has aligned buttons and no document overflow",
+      "English homepage preserves alignment and translated main text",
+      "Only the medical text field uses the verified pale-pink background and dark text",
+      "Original dark rose sidebar is retained",
+      "Real English model query returns results",
+      "Consolidated page guide explains parameters without extra question rows",
+      "All seven routes render successfully"
+    ],
+    "screenshots": 5,
+    "home_inline_help": 9,
+    "floating_help_rows": 0
+  },
+  "protected_files": 109,
+  "all_protected_unchanged": true,
+  "medical_input": {
+    "background": "#FFF2F7",
+    "text": "#44303D"
+  },
+  "rose_palette_retained": true,
+  "resolved_layout_issue": "Reset inherited heading padding and reserve the same title height; shorten redundant entry button labels.",
+  "illustration": "docs/assets/pink/14_medical_glow_cutout.png",
+  "illustration_is_model_response": false,
+  "cpu_full": {
+    "tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5
+  },
+  "help_theme_final": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "integrated_smoke": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

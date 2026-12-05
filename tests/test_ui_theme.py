@@ -18,7 +18,7 @@ def test_theme_native_configuration_and_original_routes():
 
 def test_interactive_text_contrast_and_no_scientific_image_filters():
     colors=theme()['colors']
-    for a,b in [('action','card'),('text','background'),('secondary','card'),('secondary','sidebar')]:
+    for a,b in [('action','card'),('text','background'),('secondary','card'),('sidebar_secondary','sidebar'),('sidebar_secondary','sidebar_end'),('secondary','canvas_top')]:
         x,y=sorted([luminance(colors[a]),luminance(colors[b])])
         assert (y+.05)/(x+.05)>=4.5
     rules=css()

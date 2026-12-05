@@ -1,12 +1,16 @@
 # MedDeep：基于视觉语言模型与细粒度跨模态对齐的医学多模态智能系统
 
+当前首页采用**融合式医学主视觉**：透明手托发光人形叠在整页玫粉渐变上；说明按模块整合，输入框单独修正为浅粉底深色字。[查看当前实际界面与调整说明](docs/ui_cleanup.md)。以下独立图片框和Soft Pink截图作为历史版本保留。
+
 **MedDeep: Medical Multimodal Intelligence System with Fine-grained Vision-Language Alignment**
 
 界面现已升级为 **Soft Pink AI Studio**：樱花粉、奶油白与莓果玫瑰色。七个页面与CPU/GPU功能保持，模型/算法/数据/实验结果未修改，未新增依赖。统一主题与七页真实截图见 [Phase5视觉改造与回归报告](docs/phase5_ui.md)。
 
-支持**中文 / English**界面：在侧栏顶部切换语言，七页导航、控件、提示和模型说明同步切换。语言选择仅影响显示，医学查询仍使用英文；原始图注、Token、模型结果和CPU/GPU推理保持不变。见[中英界面说明](docs/ui_languages.md)。
+支持**中文 / English**界面：在侧栏顶部切换语言，七页导航、控件、提示和模型说明同步切换。语言选择仅影响显示，中文查询本地翻译并人工确认后送入模型；原始图注、Token、模型结果和CPU/GPU推理保持不变。见[中英界面说明](docs/ui_languages.md)。
 
 **Bilingual UI:** choose 中文 or English at the top of the sidebar. All seven pages switch language; medical model queries remain in English.
+
+七页提供 **? 上下文说明**：按模块保留标题旁入口，重要输入参数可悬停查看，详细说明统一收进侧栏“使用指南”；说明随中英切换同步变化。见[问号帮助使用说明](docs/context_help.md)。
 
 一个可在本地 CPU / RTX 5060 上运行的医学多模态 AI 软件：文字与影像检索、Token-Patch 交互分析、八类医学概念区域响应。所有展示来自真实数据和模型，无需上传文件。本项目用于教学研究，不用于临床诊断。
 
@@ -23,7 +27,7 @@
 | 专业探索 | Token、Patch网格、相似度矩阵、MaxSim、候选重排序与片段响应；允许修改英文文本 |
 | 模型中心 | 原始模型与自主训练头、参数量、真实训练曲线和完整评价，包括未取得提升的实验 |
 
-三个完整演示流程见 [演示手册](docs/demo_scenarios.md)。普通用户页面聚焦输入、图像和结果；模型参数、算法与评价放在折叠专业设置和模型中心。中文自由文本尚未验证，会明确提示使用英文。
+三个完整演示流程见 [演示手册](docs/demo_scenarios.md)。普通用户页面聚焦输入、图像和结果；模型参数、算法与评价放在折叠专业设置和模型中心。中文可通过本地OPUS-MT翻译后人工编辑确认；模型会出现医学术语误译，详见[本地翻译说明](docs/local_translation.md)。
 
 ![真实NIH成功案例界面](docs/assets/pink/03_grounding.png)
 
@@ -133,8 +137,3 @@ $env:MEDDEEP_INTEGRATION='1'
 ## 原始论文与开源项目
 
 [BiomedCLIP官方模型与引用](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224) · [CLIP](https://arxiv.org/abs/2103.00020) · [Transformer](https://arxiv.org/abs/1706.03762) · [ViT](https://arxiv.org/abs/2010.11929) · [InfoNCE/CPC](https://arxiv.org/abs/1807.03748) · [ColBERT](https://arxiv.org/abs/2004.12832) · [NIH](https://arxiv.org/abs/1705.02315) · [ROCOv2](https://doi.org/10.1038/s41597-024-03496-6) · [OpenCLIP](https://github.com/mlfoundations/open_clip) · [timm](https://github.com/huggingface/pytorch-image-models) · [PyTorch](https://github.com/pytorch/pytorch) · [Streamlit](https://github.com/streamlit/streamlit)
-
-
-## GitHub发布范围
-
-本仓库发布包含Phase5粉色UI及中英界面切换的最新源码、文档和许可允许的截图。历史文档中的“未推送”描述记录对应阶段当时状态。数据、权重、特征缓存和环境不随源码上传，恢复方法见[安装说明](docs/setup.md)。

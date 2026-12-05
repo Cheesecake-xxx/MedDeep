@@ -1,0 +1,74 @@
+{
+  "topics": 67,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "ui_only": true,
+  "new_dependencies": false,
+  "training_added": false,
+  "cpu_full": {
+    "tests": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5
+  },
+  "gpu_related": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "passed": 10,
+    "checks": [
+      "Custom help opens on hover",
+      "Click keeps explanation open after pointer leaves",
+      "Keyboard Enter opens explanation",
+      "Native Top-K help displays plain-language explanation",
+      "Result explanation opens without losing real retrieved results",
+      "Real original and both NIH response images have specific explanations",
+      "Real Token-Patch matrix has explanatory help",
+      "All seven pages expose native and custom help",
+      "English help follows language switch",
+      "Chinese navigation restored"
+    ],
+    "page_help_counts": {
+      "首页": {
+        "custom": 25,
+        "native": 13
+      },
+      "统一检索": {
+        "custom": 49,
+        "native": 28
+      },
+      "医学概念定位": {
+        "custom": 21,
+        "native": 12
+      },
+      "细粒度交互": {
+        "custom": 16,
+        "native": 10
+      },
+      "检索对比": {
+        "custom": 48,
+        "native": 28
+      },
+      "模型中心": {
+        "custom": 18,
+        "native": 3
+      },
+      "系统信息": {
+        "custom": 10,
+        "native": 9
+      }
+    },
+    "screenshots": 5
+  },
+  "protected_files": 109,
+  "all_protected_unchanged": true,
+  "resolved_issues": [
+    "Matrix toolbar intercepted a right-aligned help icon; data view help now aligns left and real pointer checks pass.",
+    "A new test assertion used wording absent from the explanatory text; assertion corrected and complete suite passed."
+  ]
+}
