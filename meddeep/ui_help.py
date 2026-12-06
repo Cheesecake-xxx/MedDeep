@@ -14,7 +14,7 @@ CONTROL_TOPICS = {key:key for key in [
     'language','nav','device','task','search_text','search_image','method','global_model',
     'candidates','alpha','joint_weight','budget','inspect_image','inspect_text','ground_demo',
     'ground_partition','ground_image','ground_concept','ground_boxes']}
-CONTROL_TOPICS.update({'heat_alpha':'opacity','ground_opacity':'opacity'})
+CONTROL_TOPICS.update({'library_select':'page_search','library_modality':'page_search','roi_image':'search_image','search_concept':'ground_concept','contrast_enabled':'page_grounding','contrast_concepts':'ground_concept','contrast_first':'ground_concept','contrast_second':'ground_concept','query_language':'language','translation_edit':'search_text','heat_alpha':'opacity','ground_opacity':'opacity'})
 LABEL_TOPICS = {
     '01 · 多模态检索':'demo_search','02 · 细粒度交互':'demo_interaction','03 · 医学概念定位':'demo_grounding',
     '首页':'page_home','统一检索':'page_search','多模态智能检索':'page_search',
@@ -61,7 +61,7 @@ def topic_for_label(label: str) -> str | None:
 
 def topic_for_control(key: str | None, label: str) -> str | None:
     if key in CONTROL_TOPICS: return CONTROL_TOPICS[key]
-    for prefix,topic in [('ground_token_','ground_token'),('token_','token'),('fragment_','fragment')]:
+    for prefix,topic in [('roi_x_','search_image'),('roi_y_','search_image'),('ground_token_','ground_token'),('token_','token'),('fragment_','fragment')]:
         if isinstance(key,str) and key.startswith(prefix): return topic
     return topic_for_label(label)
 
