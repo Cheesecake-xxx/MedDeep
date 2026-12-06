@@ -9,7 +9,7 @@ ROOT_FILES={'README.md','PROGRESS.md','PROJECT_PLAN.md','LICENSE.md','THIRD_PART
     '.gitignore','start.ps1','start.cmd','start_gpu.cmd','app.py','local_app.py','workbench.py'}
 SOURCE_DIRS={'meddeep','scripts','tests','configs','docs'}
 TEXT_SUFFIXES={'.py','.md','.json','.yaml','.yml','.toml','.txt','.ps1','.cmd','.ini'}
-MEDIA={'14_medical_glow_cutout.png','15_integrated_canvas.png','12_rose_hero.png','13_rose_dashboard_preview.png','training_curve.png','improved_0_00000398_003_Cardiomegaly.png','failed_0_00000147_001_Atelectasis.png',
+MEDIA={'14_medical_glow_cutout.png','15_integrated_canvas.png','16_final_home.png','12_rose_hero.png','13_rose_dashboard_preview.png','training_curve.png','improved_0_00000398_003_Cardiomegaly.png','failed_0_00000147_001_Atelectasis.png',
     'final_home.png','final_search_controls.png','final_grounding_success.png','final_grounding_failure.png','final_grounding_regressed.png','final_grounding_matrix.png','final_model_center.png'}
 
 

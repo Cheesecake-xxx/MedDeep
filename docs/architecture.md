@@ -1,5 +1,25 @@
 # 系统架构与算法
 
+## 产品库与局部查询（2026-12）
+
+三库均用原始冻结BiomedCLIP：32对旧演示、Train中seed42抽取1000、既有5000；以环境模型签名分开存储产品缓存，继续调用原有ID/manifest/特征校验。CPU跨运行时迁移前做真实32样本数值审计并记录来源摘要；GPU同签名直接验证复制。筛选仅对图注明示类型作保守推断；候选级MaxSim在标准/扩展库先全局召回再只处理Top候选。
+
+ROI裁剪使用原图像素，重新调用冻结图像塔及其预处理，查询同库图像/文本索引；全图与ROI共用相同索引。Patch聚合未通过验证，未集成。14类注册表中仅原八类支持已训练的区域监督头。定位页对比2–4个真实概念响应，训练先验只由Train真实人工框构建；不把缺失标注解释为阴性。具体限制见[产品验收](product_enhancement.md)。
+
+```mermaid
+flowchart LR
+  Q[文本或确认的本地翻译] --> G[冻结双塔]
+  I[全图或用户ROI] --> G
+  G --> S[32 / 1000 / 5000 全局索引]
+  S --> C[候选级 MaxSim]
+  G --> P[文本Token / 视觉Patch]
+  P --> H[独立局部双头与概念响应]
+  B[Train真实框] --> R[类别空间先验]
+  H --> R
+```
+
+以下为历史阶段架构记录。
+
 ## 最终产品架构
 
 最终名称：MedDeep：基于视觉语言模型与细粒度跨模态对齐的医学多模态智能系统。英文：MedDeep: Medical Multimodal Intelligence System with Fine-grained Vision-Language Alignment。

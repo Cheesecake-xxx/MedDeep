@@ -5,7 +5,7 @@ from meddeep.config import ROOT
 from meddeep.storage import atomic_json,file_sha256
 from scripts.package_release import SOURCE_DIRS,TEXT_SUFFIXES,allowed,scan_text,rewrite_links,audit_links
 
-PINK_MEDIA={'01_home.png','02_search_inputs.png','03_grounding.png','06_models.png','07_system.png','08_laptop_home.png','09_english_home.png','10_home_help.png','11_english_help.png','12_rose_hero.png','13_rose_dashboard_preview.png','14_medical_glow_cutout.png','15_integrated_canvas.png'}
+PINK_MEDIA={'01_home.png','02_search_inputs.png','03_grounding.png','06_models.png','07_system.png','08_laptop_home.png','09_english_home.png','10_home_help.png','11_english_help.png','12_rose_hero.png','13_rose_dashboard_preview.png','14_medical_glow_cutout.png','15_integrated_canvas.png','16_final_home.png'}
 
 
 def publishable(path:Path) -> bool:

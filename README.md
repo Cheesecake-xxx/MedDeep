@@ -1,37 +1,28 @@
 # MedDeep：基于视觉语言模型与细粒度跨模态对齐的医学多模态智能系统
 
-当前首页采用**融合式医学主视觉**：透明手托发光人形叠在整页玫粉渐变上；说明按模块整合，输入框单独修正为浅粉底深色字。[查看当前实际界面与调整说明](docs/ui_cleanup.md)。以下独立图片框和Soft Pink截图作为历史版本保留。
-
 **MedDeep: Medical Multimodal Intelligence System with Fine-grained Vision-Language Alignment**
 
-界面现已升级为 **Soft Pink AI Studio**：樱花粉、奶油白与莓果玫瑰色。七个页面与CPU/GPU功能保持，模型/算法/数据/实验结果未修改，未新增依赖。统一主题与七页真实截图见 [Phase5视觉改造与回归报告](docs/phase5_ui.md)。
+本地医学图文检索与概念响应探索工作台，面向课程学习和 AI 技术展示。支持 CPU / NVIDIA CUDA、中文/英文界面及离线模型推理；仅供研究与教学，不用于临床诊断。
 
-支持**中文 / English**界面：在侧栏顶部切换语言，七页导航、控件、提示和模型说明同步切换。语言选择仅影响显示，中文查询本地翻译并人工确认后送入模型；原始图注、Token、模型结果和CPU/GPU推理保持不变。见[中英界面说明](docs/ui_languages.md)。
+![实际运行的首页](docs/assets/pink/16_final_home.png)
 
-**Bilingual UI:** choose 中文 or English at the top of the sidebar. All seven pages switch language; medical model queries remain in English.
+## 主要功能与特色
 
-七页提供 **? 上下文说明**：按模块保留标题旁入口，重要输入参数可悬停查看，详细说明统一收进侧栏“使用指南”；说明随中英切换同步变化。见[问号帮助使用说明](docs/context_help.md)。
+- **真实多模态检索**：切换32、1000或5000对真实ROCOv2图文；文字搜图、图像搜文、图像搜图及图文联合检索。数据来源与原始图注可查；影像类型由图注保守推断，并非人工标注。
+- **ROI局部检索**：选择内置影像与原图坐标，预览裁剪；BiomedCLIP重新编码局部区域，与全图检索的相关影像/图注并列比较。ROI尚无独立相关性真值。
+- **细粒度交互**：Token-Patch相似度、MaxSim和局部响应；标准及扩展库先全局召回，再对候选按需计算局部特征并重排。局部及融合排序仍属实验功能。
+- **八类概念区域响应**：真实NIH人工框、未监督/监督响应对照；多概念差异与只用Train框生成的空间先验用于模型行为探索，未标注不代表阴性。
+- **14类中英文概念**：前八类支持区域监督响应，另六类仅供全局检索。固定中文概念使用本地词典；复杂中文由本地OPUS-MT翻译，须核对和确认英文。已有真实误译，详见[质量报告](docs/medical_translation_quality_20261206.md)。
 
-一个可在本地 CPU / RTX 5060 上运行的医学多模态 AI 软件：文字与影像检索、Token-Patch 交互分析、八类医学概念区域响应。所有展示来自真实数据和模型，无需上传文件。本项目用于教学研究，不用于临床诊断。
+BiomedCLIP是第三方预训练模型。Phase2的残差头、InfoNCE及困难负例和Phase3B局部头由本项目实现与训练；MaxSim、ROI及先验对照是已有思想在系统中的适配，不宣称提出全新基础模型或证明医学推理。详见[贡献边界](docs/contributions.md)和[课程论文材料](docs/course_paper_materials.md)。
 
-核心开发已完成。Phase 4 只做产品与工程收尾，没有新增模型、训练或调参。原始 Frozen BiomedCLIP 是默认检索模型；负结果与失败案例完整保留。
+## 真实评价与限制
 
-![实际首页](docs/assets/pink/01_home.png)
+- ROCOv2正式Test共9927候选，Frozen文本→图像R@1为30.1803%、MRR为0.428685；两套Phase2全局投影均未超过Frozen，完整双向结果见[历史实验](docs/experiments.md)。
+- NIH自定义患者级独立测试包含155图像-概念对，Pointing从未监督2.58%到区域监督54.19%；该划分与NIH官方分类test协议不同，不能当作临床诊断率或跨论文公平比较。
+- 局部交互未证明可靠全局检索增益。ROI未有相关性标注，真实局部示例见[产品验收](docs/product_enhancement.md)。中英文翻译未经过独立医学人员全面审核。
 
-## 两项主要功能，三个内置演示
-
-| 功能入口 | 能做什么 |
-|---|---|
-| 多模态智能检索 | 文本搜图、图像搜文、图像搜图、图文联合查询；内置32对真实ROCO图文，查看原图/图注/来源 |
-| 医学概念定位 | 选择内置NIH胸片和八类固定概念，对照人工框与训练前后区域响应；一键成功/失败/退化案例 |
-| 专业探索 | Token、Patch网格、相似度矩阵、MaxSim、候选重排序与片段响应；允许修改英文文本 |
-| 模型中心 | 原始模型与自主训练头、参数量、真实训练曲线和完整评价，包括未取得提升的实验 |
-
-三个完整演示流程见 [演示手册](docs/demo_scenarios.md)。普通用户页面聚焦输入、图像和结果；模型参数、算法与评价放在折叠专业设置和模型中心。中文可通过本地OPUS-MT翻译后人工编辑确认；模型会出现医学术语误译，详见[本地翻译说明](docs/local_translation.md)。
-
-![真实NIH成功案例界面](docs/assets/pink/03_grounding.png)
-
-绿框是人工标注，不是模型预测框。案例图由 NIH Clinical Center 数据与本项目真实输出生成，感谢 NIH Clinical Center；[原始数据](https://nihcc.app.box.com/v/ChestXray-NIHCC)，[Wang等，CVPR 2017](https://arxiv.org/abs/1705.02315)。演示案例不代表总体性能。[失败案例](docs/assets/final_grounding_failure.png)与[退化案例](docs/assets/final_grounding_regressed.png)同样保留。
+详细方法、数据、安装与来源：[系统架构](docs/architecture.md) · [产品功能与资源准备](docs/product_enhancement.md) · [操作指南](docs/product_guide.md) · [原始数据及模型许可](THIRD_PARTY_NOTICES.md)。项目权利人尚未授予通用源码开源许可证，详见[授权状态](LICENSE.md)。
 
 ## Windows启动
 

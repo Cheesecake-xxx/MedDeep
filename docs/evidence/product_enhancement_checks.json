@@ -1,0 +1,26 @@
+{
+  "cpu": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5
+  },
+  "gpu": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "train_image_hashes": {
+    "count": 5000,
+    "missing_or_changed": 0
+  },
+  "migration": "32 real image/text feature pairs compared numerically on CPU; sample IDs and image hashes verified separately",
+  "browser": "Chinese concept selection, search, library switching, modality filter and ROI comparison checked in Chrome",
+  "limitations": [
+    "Modality labels inferred from captions",
+    "ROI relevance has no annotated ground truth",
+    "Translation requires human review",
+    "Patch aggregation not evaluated or deployed"
+  ]
+}
