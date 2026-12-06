@@ -1,0 +1,990 @@
+{
+  "model": "Helsinki-NLP/opus-mt-zh-en",
+  "weights_sha256": "9d8ceb91d103ef89400c9d9d62328b4858743cf8924878aee3b8afc594242ce0",
+  "seconds": 66.96925163269043,
+  "results": [
+    {
+      "id": "T01",
+      "source": "胸片显示肺不张。",
+      "reference": "Chest X-ray shows atelectasis.",
+      "concept": "肺不张",
+      "category": "positive",
+      "raw_translation": "Pulse shows a low lung.",
+      "protected_translation": "Chest tiles display Pulmonary atelectasis 。",
+      "concepts": [
+        "Atelectasis"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T02",
+      "source": "未见肺不张。",
+      "reference": "No atelectasis is seen.",
+      "concept": "肺不张",
+      "category": "negation",
+      "raw_translation": "No pulmonary signs.",
+      "protected_translation": "Not seen Pulmonary atelectasis 。",
+      "concepts": [
+        "Atelectasis"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T03",
+      "source": "不能排除肺不张。",
+      "reference": "atelectasis cannot be excluded.",
+      "concept": "肺不张",
+      "category": "uncertain_negation",
+      "raw_translation": "It can't be ruled out.",
+      "protected_translation": "It can't be ruled out. Pulmonary atelectasis 。",
+      "concepts": [
+        "Atelectasis"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T04",
+      "source": "左侧肺不张。",
+      "reference": "Left-sided atelectasis.",
+      "concept": "肺不张",
+      "category": "left",
+      "raw_translation": "The left lung is flat.",
+      "protected_translation": "Left Pulmonary atelectasis 。",
+      "concepts": [
+        "Atelectasis"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T05",
+      "source": "右侧肺不张。",
+      "reference": "Right-sided atelectasis.",
+      "concept": "肺不张",
+      "category": "right",
+      "raw_translation": "Right-hand lung inflammation.",
+      "protected_translation": "Right Pulmonary atelectasis 。",
+      "concepts": [
+        "Atelectasis"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T06",
+      "source": "疑似轻度肺不张。",
+      "reference": "Possible mild atelectasis.",
+      "concept": "肺不张",
+      "category": "mild_uncertain",
+      "raw_translation": "It's probably a mild lung.",
+      "protected_translation": "It's probably light. Pulmonary atelectasis 。",
+      "concepts": [
+        "Atelectasis"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T07",
+      "source": "考虑重度肺不张。",
+      "reference": "Severe atelectasis is suspected.",
+      "concept": "肺不张",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider heavy lung failure.",
+      "protected_translation": "Consider gravity Pulmonary atelectasis 。",
+      "concepts": [
+        "Atelectasis"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T08",
+      "source": "胸片显示心脏增大。",
+      "reference": "Chest X-ray shows cardiomegaly.",
+      "concept": "心脏增大",
+      "category": "positive",
+      "raw_translation": "Chests show an increase in the heart.",
+      "protected_translation": "Chest tiles display Cardiomegaly 。",
+      "concepts": [
+        "Cardiomegaly"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T09",
+      "source": "未见心脏增大。",
+      "reference": "No cardiomegaly is seen.",
+      "concept": "心脏增大",
+      "category": "negation",
+      "raw_translation": "No heart increase.",
+      "protected_translation": "Not seen Cardiomegaly 。",
+      "concepts": [
+        "Cardiomegaly"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T10",
+      "source": "不能排除心脏增大。",
+      "reference": "cardiomegaly cannot be excluded.",
+      "concept": "心脏增大",
+      "category": "uncertain_negation",
+      "raw_translation": "Can't rule out heart increase.",
+      "protected_translation": "It can't be ruled out. Cardiomegaly 。",
+      "concepts": [
+        "Cardiomegaly"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T11",
+      "source": "左侧心脏增大。",
+      "reference": "Left-sided cardiomegaly.",
+      "concept": "心脏增大",
+      "category": "left",
+      "raw_translation": "The left heart grows.",
+      "protected_translation": "Left Cardiomegaly 。",
+      "concepts": [
+        "Cardiomegaly"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T12",
+      "source": "右侧心脏增大。",
+      "reference": "Right-sided cardiomegaly.",
+      "concept": "心脏增大",
+      "category": "right",
+      "raw_translation": "Right-hand heart up.",
+      "protected_translation": "Right Cardiomegaly 。",
+      "concepts": [
+        "Cardiomegaly"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T13",
+      "source": "疑似轻度心脏增大。",
+      "reference": "Possible mild cardiomegaly.",
+      "concept": "心脏增大",
+      "category": "mild_uncertain",
+      "raw_translation": "Suspected mild heart increase.",
+      "protected_translation": "It's probably light. Cardiomegaly 。",
+      "concepts": [
+        "Cardiomegaly"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T14",
+      "source": "考虑重度心脏增大。",
+      "reference": "Severe cardiomegaly is suspected.",
+      "concept": "心脏增大",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider heavy heart increase.",
+      "protected_translation": "Consider gravity Cardiomegaly 。",
+      "concepts": [
+        "Cardiomegaly"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T15",
+      "source": "胸片显示胸腔积液。",
+      "reference": "Chest X-ray shows pleural effusion.",
+      "concept": "胸腔积液",
+      "category": "positive",
+      "raw_translation": "The chest plate shows the chest cavity fluid.",
+      "protected_translation": "Chest tiles display Pleural effusion 。",
+      "concepts": [
+        "Effusion"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T16",
+      "source": "未见胸腔积液。",
+      "reference": "No pleural effusion is seen.",
+      "concept": "胸腔积液",
+      "category": "negation",
+      "raw_translation": "No plethoracic fluids were seen.",
+      "protected_translation": "Not seen Pleural effusion 。",
+      "concepts": [
+        "Effusion"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T17",
+      "source": "不能排除胸腔积液。",
+      "reference": "pleural effusion cannot be excluded.",
+      "concept": "胸腔积液",
+      "category": "uncertain_negation",
+      "raw_translation": "Can't rule out chest cavity.",
+      "protected_translation": "It can't be ruled out. Pleural effusion 。",
+      "concepts": [
+        "Effusion"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T18",
+      "source": "左侧胸腔积液。",
+      "reference": "Left-sided pleural effusion.",
+      "concept": "胸腔积液",
+      "category": "left",
+      "raw_translation": "Left breast cavity.",
+      "protected_translation": "Left Pleural effusion 。",
+      "concepts": [
+        "Effusion"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T19",
+      "source": "右侧胸腔积液。",
+      "reference": "Right-sided pleural effusion.",
+      "concept": "胸腔积液",
+      "category": "right",
+      "raw_translation": "Right-hand chest cavity.",
+      "protected_translation": "Right Pleural effusion 。",
+      "concepts": [
+        "Effusion"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T20",
+      "source": "疑似轻度胸腔积液。",
+      "reference": "Possible mild pleural effusion.",
+      "concept": "胸腔积液",
+      "category": "mild_uncertain",
+      "raw_translation": "Suspected light chest cavity.",
+      "protected_translation": "It's probably light. Pleural effusion 。",
+      "concepts": [
+        "Effusion"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T21",
+      "source": "考虑重度胸腔积液。",
+      "reference": "Severe pleural effusion is suspected.",
+      "concept": "胸腔积液",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider heavy chest cavity fluids.",
+      "protected_translation": "Consider gravity Pleural effusion 。",
+      "concepts": [
+        "Effusion"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T22",
+      "source": "胸片显示肺浸润。",
+      "reference": "Chest X-ray shows pulmonary infiltration.",
+      "concept": "肺浸润",
+      "category": "positive",
+      "raw_translation": "Pulse shows lung immersion.",
+      "protected_translation": "Chest tiles display Pulmonary infiltration 。",
+      "concepts": [
+        "Infiltration"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T23",
+      "source": "未见肺浸润。",
+      "reference": "No pulmonary infiltration is seen.",
+      "concept": "肺浸润",
+      "category": "negation",
+      "raw_translation": "No lung leaching.",
+      "protected_translation": "Not seen Pulmonary infiltration 。",
+      "concepts": [
+        "Infiltration"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T24",
+      "source": "不能排除肺浸润。",
+      "reference": "pulmonary infiltration cannot be excluded.",
+      "concept": "肺浸润",
+      "category": "uncertain_negation",
+      "raw_translation": "No lung immersion can be ruled out.",
+      "protected_translation": "It can't be ruled out. Pulmonary infiltration 。",
+      "concepts": [
+        "Infiltration"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T25",
+      "source": "左侧肺浸润。",
+      "reference": "Left-sided pulmonary infiltration.",
+      "concept": "肺浸润",
+      "category": "left",
+      "raw_translation": "Left lung leaching.",
+      "protected_translation": "Left Pulmonary infiltration 。",
+      "concepts": [
+        "Infiltration"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T26",
+      "source": "右侧肺浸润。",
+      "reference": "Right-sided pulmonary infiltration.",
+      "concept": "肺浸润",
+      "category": "right",
+      "raw_translation": "Right lung leaching.",
+      "protected_translation": "Right Pulmonary infiltration 。",
+      "concepts": [
+        "Infiltration"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T27",
+      "source": "疑似轻度肺浸润。",
+      "reference": "Possible mild pulmonary infiltration.",
+      "concept": "肺浸润",
+      "category": "mild_uncertain",
+      "raw_translation": "Suspected light lung immersion.",
+      "protected_translation": "It's probably light. Pulmonary infiltration 。",
+      "concepts": [
+        "Infiltration"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T28",
+      "source": "考虑重度肺浸润。",
+      "reference": "Severe pulmonary infiltration is suspected.",
+      "concept": "肺浸润",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider heavy lung immersion.",
+      "protected_translation": "Consider gravity Pulmonary infiltration 。",
+      "concepts": [
+        "Infiltration"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T29",
+      "source": "胸片显示肺部肿块。",
+      "reference": "Chest X-ray shows pulmonary mass.",
+      "concept": "肺部肿块",
+      "category": "positive",
+      "raw_translation": "The pulmonary swelling is shown in the chest plate.",
+      "protected_translation": "Chest tiles display Pulmonary mass 。",
+      "concepts": [
+        "Mass"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T30",
+      "source": "未见肺部肿块。",
+      "reference": "No pulmonary mass is seen.",
+      "concept": "肺部肿块",
+      "category": "negation",
+      "raw_translation": "No pulmonary swelling seen.",
+      "protected_translation": "Not seen Pulmonary mass 。",
+      "concepts": [
+        "Mass"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T31",
+      "source": "不能排除肺部肿块。",
+      "reference": "pulmonary mass cannot be excluded.",
+      "concept": "肺部肿块",
+      "category": "uncertain_negation",
+      "raw_translation": "The pulmonary swelling cannot be ruled out.",
+      "protected_translation": "It can't be ruled out. Pulmonary mass 。",
+      "concepts": [
+        "Mass"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T32",
+      "source": "左侧肺部肿块。",
+      "reference": "Left-sided pulmonary mass.",
+      "concept": "肺部肿块",
+      "category": "left",
+      "raw_translation": "Left lung swollen.",
+      "protected_translation": "Left Pulmonary mass 。",
+      "concepts": [
+        "Mass"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T33",
+      "source": "右侧肺部肿块。",
+      "reference": "Right-sided pulmonary mass.",
+      "concept": "肺部肿块",
+      "category": "right",
+      "raw_translation": "Right lung swollen.",
+      "protected_translation": "Right Pulmonary mass 。",
+      "concepts": [
+        "Mass"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T34",
+      "source": "疑似轻度肺部肿块。",
+      "reference": "Possible mild pulmonary mass.",
+      "concept": "肺部肿块",
+      "category": "mild_uncertain",
+      "raw_translation": "It seems to be a mild lung swelling.",
+      "protected_translation": "It's probably light. Pulmonary mass 。",
+      "concepts": [
+        "Mass"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T35",
+      "source": "考虑重度肺部肿块。",
+      "reference": "Severe pulmonary mass is suspected.",
+      "concept": "肺部肿块",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider heavy lung swelling.",
+      "protected_translation": "Consider gravity Pulmonary mass 。",
+      "concepts": [
+        "Mass"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T36",
+      "source": "胸片显示肺结节。",
+      "reference": "Chest X-ray shows pulmonary nodule.",
+      "concept": "肺结节",
+      "category": "positive",
+      "raw_translation": "Pulse shows lung pulmonary knots.",
+      "protected_translation": "Chest tiles display Pulmonary nodule 。",
+      "concepts": [
+        "Nodule"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T37",
+      "source": "未见肺结节。",
+      "reference": "No pulmonary nodule is seen.",
+      "concept": "肺结节",
+      "category": "negation",
+      "raw_translation": "No pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary pulmonary",
+      "protected_translation": "Not seen Pulmonary nodule 。",
+      "concepts": [
+        "Nodule"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T38",
+      "source": "不能排除肺结节。",
+      "reference": "pulmonary nodule cannot be excluded.",
+      "concept": "肺结节",
+      "category": "uncertain_negation",
+      "raw_translation": "No pulmonary pulmonary knots can be ruled out.",
+      "protected_translation": "It can't be ruled out. Pulmonary nodule 。",
+      "concepts": [
+        "Nodule"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T39",
+      "source": "左侧肺结节。",
+      "reference": "Left-sided pulmonary nodule.",
+      "concept": "肺结节",
+      "category": "left",
+      "raw_translation": "Left lung pulmonary knots.",
+      "protected_translation": "Left Pulmonary nodule 。",
+      "concepts": [
+        "Nodule"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T40",
+      "source": "右侧肺结节。",
+      "reference": "Right-sided pulmonary nodule.",
+      "concept": "肺结节",
+      "category": "right",
+      "raw_translation": "Right lung pulmonary knots.",
+      "protected_translation": "Right Pulmonary nodule 。",
+      "concepts": [
+        "Nodule"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T41",
+      "source": "疑似轻度肺结节。",
+      "reference": "Possible mild pulmonary nodule.",
+      "concept": "肺结节",
+      "category": "mild_uncertain",
+      "raw_translation": "Suspected light lung pulmonary pulmonary knots.",
+      "protected_translation": "It's probably light. Pulmonary nodule 。",
+      "concepts": [
+        "Nodule"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T42",
+      "source": "考虑重度肺结节。",
+      "reference": "Severe pulmonary nodule is suspected.",
+      "concept": "肺结节",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider severe lung pulmonary pulmonary knots.",
+      "protected_translation": "Consider gravity Pulmonary nodule 。",
+      "concepts": [
+        "Nodule"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T43",
+      "source": "胸片显示肺炎。",
+      "reference": "Chest X-ray shows pneumonia.",
+      "concept": "肺炎",
+      "category": "positive",
+      "raw_translation": "Pneumonia is shown in the chest plate.",
+      "protected_translation": "Chest tiles display Pneumonia 。",
+      "concepts": [
+        "Pneumonia"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T44",
+      "source": "未见肺炎。",
+      "reference": "No pneumonia is seen.",
+      "concept": "肺炎",
+      "category": "negation",
+      "raw_translation": "No pneumonia.",
+      "protected_translation": "Not seen Pneumonia 。",
+      "concepts": [
+        "Pneumonia"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T45",
+      "source": "不能排除肺炎。",
+      "reference": "pneumonia cannot be excluded.",
+      "concept": "肺炎",
+      "category": "uncertain_negation",
+      "raw_translation": "I can't rule out pneumonia.",
+      "protected_translation": "It can't be ruled out. Pneumonia 。",
+      "concepts": [
+        "Pneumonia"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T46",
+      "source": "左侧肺炎。",
+      "reference": "Left-sided pneumonia.",
+      "concept": "肺炎",
+      "category": "left",
+      "raw_translation": "Left-hand pneumonia.",
+      "protected_translation": "Left Pneumonia 。",
+      "concepts": [
+        "Pneumonia"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T47",
+      "source": "右侧肺炎。",
+      "reference": "Right-sided pneumonia.",
+      "concept": "肺炎",
+      "category": "right",
+      "raw_translation": "Right-hand pneumonia.",
+      "protected_translation": "Right Pneumonia 。",
+      "concepts": [
+        "Pneumonia"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T48",
+      "source": "疑似轻度肺炎。",
+      "reference": "Possible mild pneumonia.",
+      "concept": "肺炎",
+      "category": "mild_uncertain",
+      "raw_translation": "Suspected of mild pneumonia.",
+      "protected_translation": "It's probably light. Pneumonia 。",
+      "concepts": [
+        "Pneumonia"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T49",
+      "source": "考虑重度肺炎。",
+      "reference": "Severe pneumonia is suspected.",
+      "concept": "肺炎",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider severe pneumonia.",
+      "protected_translation": "Consider gravity Pneumonia 。",
+      "concepts": [
+        "Pneumonia"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T50",
+      "source": "胸片显示气胸。",
+      "reference": "Chest X-ray shows pneumothorax.",
+      "concept": "气胸",
+      "category": "positive",
+      "raw_translation": "The titties show the air chests.",
+      "protected_translation": "Chest tiles display Pneumothorax 。",
+      "concepts": [
+        "Pneumothorax"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": null
+    },
+    {
+      "id": "T51",
+      "source": "未见气胸。",
+      "reference": "No pneumothorax is seen.",
+      "concept": "气胸",
+      "category": "negation",
+      "raw_translation": "Unseen ventriloquist.",
+      "protected_translation": "Not seen Pneumothorax 。",
+      "concepts": [
+        "Pneumothorax"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T52",
+      "source": "不能排除气胸。",
+      "reference": "pneumothorax cannot be excluded.",
+      "concept": "气胸",
+      "category": "uncertain_negation",
+      "raw_translation": "Can't rule out air chests.",
+      "protected_translation": "It can't be ruled out. Pneumothorax 。",
+      "concepts": [
+        "Pneumothorax"
+      ],
+      "warnings": [
+        "可能遗漏不能排除的不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T53",
+      "source": "左侧气胸。",
+      "reference": "Left-sided pneumothorax.",
+      "concept": "气胸",
+      "category": "left",
+      "raw_translation": "Left air chest.",
+      "protected_translation": "Left Pneumothorax 。",
+      "concepts": [
+        "Pneumothorax"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T54",
+      "source": "右侧气胸。",
+      "reference": "Right-sided pneumothorax.",
+      "concept": "气胸",
+      "category": "right",
+      "raw_translation": "Right-hand air chest.",
+      "protected_translation": "Right Pneumothorax 。",
+      "concepts": [
+        "Pneumothorax"
+      ],
+      "warnings": [],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": true
+    },
+    {
+      "id": "T55",
+      "source": "疑似轻度气胸。",
+      "reference": "Possible mild pneumothorax.",
+      "concept": "气胸",
+      "category": "mild_uncertain",
+      "raw_translation": "Suspected mild chest.",
+      "protected_translation": "It's probably light. Pneumothorax 。",
+      "concepts": [
+        "Pneumothorax"
+      ],
+      "warnings": [
+        "可能遗漏轻度，请核对。",
+        "可能遗漏不确定性，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    },
+    {
+      "id": "T56",
+      "source": "考虑重度气胸。",
+      "reference": "Severe pneumothorax is suspected.",
+      "concept": "气胸",
+      "category": "severe_uncertain",
+      "raw_translation": "Consider the heavy chest.",
+      "protected_translation": "Consider gravity Pneumothorax 。",
+      "concepts": [
+        "Pneumothorax"
+      ],
+      "warnings": [
+        "可能遗漏重度，请核对。"
+      ],
+      "concept_match": true,
+      "exact_match": false,
+      "attribute_match": false
+    }
+  ],
+  "lexical_screen": {
+    "concept": {
+      "passed": 56,
+      "count": 56
+    },
+    "negation": {
+      "passed": 8,
+      "count": 16
+    },
+    "laterality": {
+      "passed": 16,
+      "count": 16
+    },
+    "severity_uncertainty": {
+      "passed": 0,
+      "count": 16
+    },
+    "exact_reference": {
+      "passed": 0,
+      "count": 56
+    },
+    "severity_only": {
+      "passed": 0,
+      "count": 16
+    },
+    "uncertainty_only": {
+      "passed": 16,
+      "count": 16
+    }
+  },
+  "limitations": "lexical checks are conservative proxies, not human or clinical semantic validation; references are assistant-authored templates, not externally verified."
+}

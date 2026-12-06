@@ -1,0 +1,394 @@
+[
+  {
+    "id": "T01",
+    "source": "胸片显示肺不张。",
+    "reference": "Chest X-ray shows atelectasis.",
+    "concept": "肺不张",
+    "category": "positive"
+  },
+  {
+    "id": "T02",
+    "source": "未见肺不张。",
+    "reference": "No atelectasis is seen.",
+    "concept": "肺不张",
+    "category": "negation"
+  },
+  {
+    "id": "T03",
+    "source": "不能排除肺不张。",
+    "reference": "atelectasis cannot be excluded.",
+    "concept": "肺不张",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T04",
+    "source": "左侧肺不张。",
+    "reference": "Left-sided atelectasis.",
+    "concept": "肺不张",
+    "category": "left"
+  },
+  {
+    "id": "T05",
+    "source": "右侧肺不张。",
+    "reference": "Right-sided atelectasis.",
+    "concept": "肺不张",
+    "category": "right"
+  },
+  {
+    "id": "T06",
+    "source": "疑似轻度肺不张。",
+    "reference": "Possible mild atelectasis.",
+    "concept": "肺不张",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T07",
+    "source": "考虑重度肺不张。",
+    "reference": "Severe atelectasis is suspected.",
+    "concept": "肺不张",
+    "category": "severe_uncertain"
+  },
+  {
+    "id": "T08",
+    "source": "胸片显示心脏增大。",
+    "reference": "Chest X-ray shows cardiomegaly.",
+    "concept": "心脏增大",
+    "category": "positive"
+  },
+  {
+    "id": "T09",
+    "source": "未见心脏增大。",
+    "reference": "No cardiomegaly is seen.",
+    "concept": "心脏增大",
+    "category": "negation"
+  },
+  {
+    "id": "T10",
+    "source": "不能排除心脏增大。",
+    "reference": "cardiomegaly cannot be excluded.",
+    "concept": "心脏增大",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T11",
+    "source": "左侧心脏增大。",
+    "reference": "Left-sided cardiomegaly.",
+    "concept": "心脏增大",
+    "category": "left"
+  },
+  {
+    "id": "T12",
+    "source": "右侧心脏增大。",
+    "reference": "Right-sided cardiomegaly.",
+    "concept": "心脏增大",
+    "category": "right"
+  },
+  {
+    "id": "T13",
+    "source": "疑似轻度心脏增大。",
+    "reference": "Possible mild cardiomegaly.",
+    "concept": "心脏增大",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T14",
+    "source": "考虑重度心脏增大。",
+    "reference": "Severe cardiomegaly is suspected.",
+    "concept": "心脏增大",
+    "category": "severe_uncertain"
+  },
+  {
+    "id": "T15",
+    "source": "胸片显示胸腔积液。",
+    "reference": "Chest X-ray shows pleural effusion.",
+    "concept": "胸腔积液",
+    "category": "positive"
+  },
+  {
+    "id": "T16",
+    "source": "未见胸腔积液。",
+    "reference": "No pleural effusion is seen.",
+    "concept": "胸腔积液",
+    "category": "negation"
+  },
+  {
+    "id": "T17",
+    "source": "不能排除胸腔积液。",
+    "reference": "pleural effusion cannot be excluded.",
+    "concept": "胸腔积液",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T18",
+    "source": "左侧胸腔积液。",
+    "reference": "Left-sided pleural effusion.",
+    "concept": "胸腔积液",
+    "category": "left"
+  },
+  {
+    "id": "T19",
+    "source": "右侧胸腔积液。",
+    "reference": "Right-sided pleural effusion.",
+    "concept": "胸腔积液",
+    "category": "right"
+  },
+  {
+    "id": "T20",
+    "source": "疑似轻度胸腔积液。",
+    "reference": "Possible mild pleural effusion.",
+    "concept": "胸腔积液",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T21",
+    "source": "考虑重度胸腔积液。",
+    "reference": "Severe pleural effusion is suspected.",
+    "concept": "胸腔积液",
+    "category": "severe_uncertain"
+  },
+  {
+    "id": "T22",
+    "source": "胸片显示肺浸润。",
+    "reference": "Chest X-ray shows pulmonary infiltration.",
+    "concept": "肺浸润",
+    "category": "positive"
+  },
+  {
+    "id": "T23",
+    "source": "未见肺浸润。",
+    "reference": "No pulmonary infiltration is seen.",
+    "concept": "肺浸润",
+    "category": "negation"
+  },
+  {
+    "id": "T24",
+    "source": "不能排除肺浸润。",
+    "reference": "pulmonary infiltration cannot be excluded.",
+    "concept": "肺浸润",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T25",
+    "source": "左侧肺浸润。",
+    "reference": "Left-sided pulmonary infiltration.",
+    "concept": "肺浸润",
+    "category": "left"
+  },
+  {
+    "id": "T26",
+    "source": "右侧肺浸润。",
+    "reference": "Right-sided pulmonary infiltration.",
+    "concept": "肺浸润",
+    "category": "right"
+  },
+  {
+    "id": "T27",
+    "source": "疑似轻度肺浸润。",
+    "reference": "Possible mild pulmonary infiltration.",
+    "concept": "肺浸润",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T28",
+    "source": "考虑重度肺浸润。",
+    "reference": "Severe pulmonary infiltration is suspected.",
+    "concept": "肺浸润",
+    "category": "severe_uncertain"
+  },
+  {
+    "id": "T29",
+    "source": "胸片显示肺部肿块。",
+    "reference": "Chest X-ray shows pulmonary mass.",
+    "concept": "肺部肿块",
+    "category": "positive"
+  },
+  {
+    "id": "T30",
+    "source": "未见肺部肿块。",
+    "reference": "No pulmonary mass is seen.",
+    "concept": "肺部肿块",
+    "category": "negation"
+  },
+  {
+    "id": "T31",
+    "source": "不能排除肺部肿块。",
+    "reference": "pulmonary mass cannot be excluded.",
+    "concept": "肺部肿块",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T32",
+    "source": "左侧肺部肿块。",
+    "reference": "Left-sided pulmonary mass.",
+    "concept": "肺部肿块",
+    "category": "left"
+  },
+  {
+    "id": "T33",
+    "source": "右侧肺部肿块。",
+    "reference": "Right-sided pulmonary mass.",
+    "concept": "肺部肿块",
+    "category": "right"
+  },
+  {
+    "id": "T34",
+    "source": "疑似轻度肺部肿块。",
+    "reference": "Possible mild pulmonary mass.",
+    "concept": "肺部肿块",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T35",
+    "source": "考虑重度肺部肿块。",
+    "reference": "Severe pulmonary mass is suspected.",
+    "concept": "肺部肿块",
+    "category": "severe_uncertain"
+  },
+  {
+    "id": "T36",
+    "source": "胸片显示肺结节。",
+    "reference": "Chest X-ray shows pulmonary nodule.",
+    "concept": "肺结节",
+    "category": "positive"
+  },
+  {
+    "id": "T37",
+    "source": "未见肺结节。",
+    "reference": "No pulmonary nodule is seen.",
+    "concept": "肺结节",
+    "category": "negation"
+  },
+  {
+    "id": "T38",
+    "source": "不能排除肺结节。",
+    "reference": "pulmonary nodule cannot be excluded.",
+    "concept": "肺结节",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T39",
+    "source": "左侧肺结节。",
+    "reference": "Left-sided pulmonary nodule.",
+    "concept": "肺结节",
+    "category": "left"
+  },
+  {
+    "id": "T40",
+    "source": "右侧肺结节。",
+    "reference": "Right-sided pulmonary nodule.",
+    "concept": "肺结节",
+    "category": "right"
+  },
+  {
+    "id": "T41",
+    "source": "疑似轻度肺结节。",
+    "reference": "Possible mild pulmonary nodule.",
+    "concept": "肺结节",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T42",
+    "source": "考虑重度肺结节。",
+    "reference": "Severe pulmonary nodule is suspected.",
+    "concept": "肺结节",
+    "category": "severe_uncertain"
+  },
+  {
+    "id": "T43",
+    "source": "胸片显示肺炎。",
+    "reference": "Chest X-ray shows pneumonia.",
+    "concept": "肺炎",
+    "category": "positive"
+  },
+  {
+    "id": "T44",
+    "source": "未见肺炎。",
+    "reference": "No pneumonia is seen.",
+    "concept": "肺炎",
+    "category": "negation"
+  },
+  {
+    "id": "T45",
+    "source": "不能排除肺炎。",
+    "reference": "pneumonia cannot be excluded.",
+    "concept": "肺炎",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T46",
+    "source": "左侧肺炎。",
+    "reference": "Left-sided pneumonia.",
+    "concept": "肺炎",
+    "category": "left"
+  },
+  {
+    "id": "T47",
+    "source": "右侧肺炎。",
+    "reference": "Right-sided pneumonia.",
+    "concept": "肺炎",
+    "category": "right"
+  },
+  {
+    "id": "T48",
+    "source": "疑似轻度肺炎。",
+    "reference": "Possible mild pneumonia.",
+    "concept": "肺炎",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T49",
+    "source": "考虑重度肺炎。",
+    "reference": "Severe pneumonia is suspected.",
+    "concept": "肺炎",
+    "category": "severe_uncertain"
+  },
+  {
+    "id": "T50",
+    "source": "胸片显示气胸。",
+    "reference": "Chest X-ray shows pneumothorax.",
+    "concept": "气胸",
+    "category": "positive"
+  },
+  {
+    "id": "T51",
+    "source": "未见气胸。",
+    "reference": "No pneumothorax is seen.",
+    "concept": "气胸",
+    "category": "negation"
+  },
+  {
+    "id": "T52",
+    "source": "不能排除气胸。",
+    "reference": "pneumothorax cannot be excluded.",
+    "concept": "气胸",
+    "category": "uncertain_negation"
+  },
+  {
+    "id": "T53",
+    "source": "左侧气胸。",
+    "reference": "Left-sided pneumothorax.",
+    "concept": "气胸",
+    "category": "left"
+  },
+  {
+    "id": "T54",
+    "source": "右侧气胸。",
+    "reference": "Right-sided pneumothorax.",
+    "concept": "气胸",
+    "category": "right"
+  },
+  {
+    "id": "T55",
+    "source": "疑似轻度气胸。",
+    "reference": "Possible mild pneumothorax.",
+    "concept": "气胸",
+    "category": "mild_uncertain"
+  },
+  {
+    "id": "T56",
+    "source": "考虑重度气胸。",
+    "reference": "Severe pneumothorax is suspected.",
+    "concept": "气胸",
+    "category": "severe_uncertain"
+  }
+]
