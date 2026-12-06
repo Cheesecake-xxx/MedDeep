@@ -304,6 +304,7 @@ def integrated_canvas_css() -> str:
     .md-feature-heading .md-context-help,.md-help-heading .md-context-help {margin:0 0 0 3px;flex:0 0 17px;}
     [class*="st-key-md_card_home_demo_"] .md-feature-heading {height:auto;min-height:48px;}
     [class*="st-key-md_card_home_demo_"] [data-testid="stMarkdownContainer"] p {line-height:1.75;margin-top:4px;}
+    [class*="st-key-md_card_home_demo_"] > [data-testid="stElementContainer"]:nth-child(2) {padding-top:16px;}
     @media(max-width:1100px) {.st-key-md_hero_panel::before {background-size:auto 95%;background-position:calc(100% + 100px) center;}.st-key-md_hero_panel .md-hero {max-width:65%;}}
     @media(max-width:700px) {.st-key-md_hero_panel::before {opacity:.55;background-position:calc(100% + 170px) center;}.st-key-md_hero_panel .md-hero {max-width:85%;}}
     """

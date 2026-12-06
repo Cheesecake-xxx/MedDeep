@@ -46,7 +46,7 @@ def home():
     with left:
         with card('home_search'):
             feature_heading('多模态智能检索','search',show_help=False)
-            st.write('文字、图像或图文联合查询，浏览原始配对、相关影像与数据来源。')
+            st.write('文字、图像、局部区域或图文联合查询，浏览原始配对与数据来源。')
             st.button('进入多模态检索',type='primary',on_click=go,args=('统一检索',),use_container_width=True)
     with right:
         with card('home_grounding'):
@@ -71,7 +71,7 @@ def home():
             with card('home_demo_'+page):
                 feature_heading(title,{'统一检索':'search','细粒度交互':'grid','医学概念定位':'focus'}[page],show_help=False); st.write(description)
                 st.button(label,on_click=go,args=(page,),kwargs=state,use_container_width=True)
-    st.caption('研究与教学用途，不用于临床诊断。仅支持八类固定概念的实验性区域响应；示例不代表总体模型性能。')
+    st.caption('仅供研究与教学，不用于临床诊断。')
     with st.expander('专业探索与模型说明'):
         st.write('细粒度交互和检索对比页保留完整算法过程；模型中心展示真实参数、训练记录与评价结果，包括没有取得提升的实验。')
         st.button('查看模型中心',on_click=go,args=('模型中心',))
