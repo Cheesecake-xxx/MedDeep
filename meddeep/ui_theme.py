@@ -295,8 +295,8 @@ def integrated_canvas_css() -> str:
 def integrated_canvas_css() -> str:
     return r"""
     .st-key-md_hero_panel {position:relative;isolation:isolate;overflow:hidden;border-radius:20px;min-height:430px;padding:1.5rem 1.7rem;background:linear-gradient(115deg,#A85F7B 0%,#BE849B 58%,#D6AAB9 100%);box-shadow:none;}
-    .st-key-md_hero_panel::before {content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-repeat:no-repeat;background-position:right center;background-size:auto 110%;}
-    .st-key-md_hero_panel .md-hero {max-width:55%;}
+    .st-key-md_hero_panel::before {content:"";position:absolute;z-index:-1;inset:0 0 0 54%;pointer-events:none;background-repeat:no-repeat;background-position:right center;background-size:contain;}
+    .st-key-md_hero_panel .md-hero {max-width:52%;}
     .st-key-md_hero_panel .md-hero h1 {color:white;font-size:clamp(1.9rem,2.7vw,2.8rem);line-height:1.35;}
     .st-key-md_hero_panel .md-hero .md-intro {color:white;}
     .md-feature-heading,.md-help-heading {justify-content:flex-start;gap:10px;}
@@ -305,6 +305,6 @@ def integrated_canvas_css() -> str:
     [class*="st-key-md_card_home_demo_"] .md-feature-heading {height:auto;min-height:48px;}
     [class*="st-key-md_card_home_demo_"] [data-testid="stMarkdownContainer"] p {line-height:1.75;margin-top:4px;}
     [class*="st-key-md_card_home_demo_"] > [data-testid="stElementContainer"]:nth-child(2) {padding-top:16px;}
-    @media(max-width:1100px) {.st-key-md_hero_panel::before {background-size:auto 95%;background-position:calc(100% + 100px) center;}.st-key-md_hero_panel .md-hero {max-width:65%;}}
-    @media(max-width:700px) {.st-key-md_hero_panel::before {opacity:.55;background-position:calc(100% + 170px) center;}.st-key-md_hero_panel .md-hero {max-width:85%;}}
+    @media(max-width:1100px) {.st-key-md_hero_panel::before {left:58%;}.st-key-md_hero_panel .md-hero {max-width:56%;}}
+    @media(max-width:700px) {.st-key-md_hero_panel::before {inset:48% 0 0 48%;opacity:.4;}.st-key-md_hero_panel .md-hero {max-width:100%;position:relative;text-shadow:0 1px 5px rgba(75,33,54,.6);}}
     """
