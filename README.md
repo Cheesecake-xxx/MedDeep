@@ -24,6 +24,31 @@ BiomedCLIP是第三方预训练模型。Phase2的残差头、InfoNCE及困难负
 
 详细方法、数据、安装与来源：[系统架构](docs/architecture.md) · [产品功能与资源准备](docs/product_enhancement.md) · [操作指南](docs/product_guide.md) · [原始数据及模型许可](THIRD_PARTY_NOTICES.md)。项目权利人尚未授予通用源码开源许可证，详见[授权状态](LICENSE.md)。
 
+## 首次运行：最小可用演示
+
+先按 [安装步骤](docs/setup.md#新机器cpu环境)创建独立环境并安装 CPU 依赖，然后在仓库根目录运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.download_model
+.\.venv\Scripts\python.exe -m scripts.prepare_data --method viewer
+.\.venv\Scripts\python.exe -m scripts.build_index
+.\start.cmd
+```
+
+打开 <http://127.0.0.1:8501>，选择“快速演示 · 32”和“统一检索”，使用英文图注或内置影像执行查询。模型下载约 748 MiB，需要网络与磁盘空间；构建索引完成后的基础查询可离线运行。
+
+| 功能 | 新机器所需资源 |
+|---|---|
+| 首页、说明与资源状态 | 安装 Python 依赖即可 |
+| 32 对基础图文检索、ROI | 上述基础模型、32 对真实数据和特征索引 |
+| 1000 / 5000 对图库 | 按 [资源说明](docs/product_enhancement.md)另行准备相应图库 |
+| 八类监督区域响应 | 原 Phase3B 权重、对应 NIH 数据与冻结划分；公开仓库未附完整资源 |
+| 复杂中文本地翻译 | 另行下载 OPUS-MT；固定概念词典不依赖翻译模型 |
+
+缺少监督权重时，相关页面显示资源准备提示；仓库中的历史截图和实验摘要不能替代当前模型推理。基础检索可独立准备，无需先训练所有分支。
+
+课程评阅、论文证据和截图说明见 [课程项目交付说明](docs/course_submission.md)。
+
 ## Windows启动
 
 当前已准备资源的机器：双击 `start.cmd`（CPU）或 `start_gpu.cmd`（CUDA）。也可在 PowerShell 使用：
@@ -121,7 +146,7 @@ $env:MEDDEEP_INTEGRATION='1'
 
 公开包排除原始数据、所有权重、特征、虚拟环境、账户凭据、签名URL和大规模运行产物。数据/模型按来源自行获取，自主权重需由权利人授权提供；SHA清单在 [权重manifest](docs/evidence/weights_manifest.json)。全部正式资产和失败实验保留在本地，不因打包删除。
 
-项目自主源码授权状态见 [LICENSE](LICENSE.md)，不擅自替权利人授予通用开源许可。第三方各自许可见 [NOTICE](THIRD_PARTY_NOTICES.md)。公开包是可展示源码，不包含可直接代替本地模型的模拟结果；当前源码仓库：[Cheesecake-xxx/MedDeep](https://github.com/Cheesecake-xxx/MedDeep)。
+项目自主源码授权状态见 [LICENSE](LICENSE.md)。公开可访问不等于已采用开源许可，第三方各自许可见 [NOTICE](THIRD_PARTY_NOTICES.md)。公开包是可展示源码，不包含可直接代替本地模型的模拟结果；当前源码仓库：[Cheesecake-xxx/MedDeep](https://github.com/Cheesecake-xxx/MedDeep)。
 
 局限包括英文优先、ROCO预训练来源重叠未完全排除、仅8类固定医学概念、14×14分辨率、粗框和单来源小样本、概念特异性与解剖先验贡献尚未充分分离。不是开放词汇定位，也不是临床诊断系统。核心开发正式收尾，不自动开展下一轮训练。
 

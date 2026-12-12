@@ -20,11 +20,13 @@
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install --no-compile -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 ```
 
 `requirements-phase4-cpu-lock.txt`是当前直接依赖的已安装递归闭包快照，重建精确环境时先装上方CPU wheel，再安装该lock。主requirements是简化维护列表。浏览器测试另装 `requirements-ui-test.txt`，脚本复用本机Chrome，不自动下载浏览器。历史lock保留但不作为新用户首选。
+
+安装较慢时可使用上面的 `--no-compile` 跳过安装阶段的字节码预编译，不改变运行时计算。若没有推荐的 Python 3.11，请安装匹配版本后按步骤创建环境，避免覆盖系统或其他项目环境。网页出现资源提示时，先完成基础模型、数据和索引三个步骤；不要把资源缺失当作模型结果。
 
 ## RTX5060独立CUDA环境
 

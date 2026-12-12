@@ -28,3 +28,6 @@ release/
 .coverage
 htmlcov/
 .local/
+
+# Local server and installer logs
+*.log
